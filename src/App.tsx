@@ -6,9 +6,7 @@ import Solution   from './components/Solution'
 import Benefits   from './components/Benefits'
 import Science    from './components/Science'
 import Evidence   from './components/Evidence'
-import ForVets    from './components/ForVets'
-import ForOwners  from './components/ForOwners'
-import ForPharma  from './components/ForPharma'
+import AudienceSections from './components/AudienceSections'
 import Team       from './components/Team'
 import News       from './components/News'
 import Contact    from './components/Contact'
@@ -32,12 +30,10 @@ export default function App() {
         <Problem />
         <Solution />
         <Benefits />
+        <Team />
+        <AudienceSections />
         <Science />
         <Evidence />
-        <ForVets />
-        <ForOwners />
-        <ForPharma />
-        <Team />
         <News />
         <Contact />
       </main>

@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
 import { nav, siteConfig } from '../content/config'
+import type { AudienceTab } from './AudienceSections'
+
+const AUDIENCE_TAB_MAP: Record<string, AudienceTab> = {
+  '#for-vets':   'vets',
+  '#for-owners': 'owners',
+  '#for-pharma': 'pharma',
+}
 
 export default function Header() {
   const [scrolled,     setScrolled]     = useState(false)
@@ -35,9 +42,12 @@ export default function Header() {
 
   const handleNav = (href: string) => {
     setMobileOpen(false)
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const audienceTab = AUDIENCE_TAB_MAP[href]
+    if (audienceTab) {
+      window.dispatchEvent(new CustomEvent('ocupaws:audience', { detail: audienceTab }))
+      document.querySelector('#audience-sections')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 

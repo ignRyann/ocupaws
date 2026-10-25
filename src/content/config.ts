@@ -21,12 +21,12 @@ export const siteConfig = {
 
 export const nav = {
   links: [
-    { label: 'Science',            href: '#science' },
+    { label: 'About',              href: '#about' },
     { label: 'For Vets',           href: '#for-vets' },
     { label: 'For Animal Owners',  href: '#for-owners' },
     { label: 'For Pharma',         href: '#for-pharma' },
+    { label: 'Science',            href: '#science' },
     { label: 'Evidence',           href: '#evidence' },
-    { label: 'About',              href: '#about' },
     { label: 'Contact',            href: '#contact' },
   ],
   cta: { label: 'Get in touch', href: '#contact' },
