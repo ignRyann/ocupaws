@@ -1,0 +1,26 @@
+version: "3.9"
+
+# Development override — mounts source and runs Vite dev server
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+#   or:  make docker-dev
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder        # Stay in node stage
+    command: npm run dev -- --host 0.0.0.0
+    ports:
+      - "${PORT:-5173}:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules    # Anonymous volume prevents host overwrite
+    environment:
+      - NODE_ENV=development
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5173"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s

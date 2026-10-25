@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  # ── Production image (nginx serving built assets) ──────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    image: ocupaws:${TAG:-latest}
+    ports:
+      - "${PORT:-3000}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "com.ocupaws.service=web"
+      - "com.ocupaws.version=${TAG:-dev}"
