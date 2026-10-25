@@ -1,12 +1,10 @@
-import { useState } from 'react'
-import { Zap, Shield, Ban, PawPrint, ChevronDown, ChevronUp } from 'lucide-react'
+import { Zap, Shield, Ban, PawPrint } from 'lucide-react'
 import { solution } from '../content/config'
 import { useScrollRevealGroup } from '../hooks/useScrollReveal'
 
 const iconMap = { Zap, Shield, Ban, PawPrint }
 
 export default function Solution() {
-  const [expanded, setExpanded] = useState(false)
   const containerRef = useScrollRevealGroup<HTMLDivElement>()
 
   return (
@@ -62,33 +60,6 @@ export default function Solution() {
           </div>
         </div>
 
-        {/* Expandable science detail */}
-        <div className="reveal mt-6 border border-warm-200 rounded-2xl overflow-hidden">
-          <button
-            className="w-full flex items-center justify-between px-6 py-4 bg-warm-50 hover:bg-warm-100 transition-colors text-left"
-            onClick={() => setExpanded(!expanded)}
-            aria-expanded={expanded}
-          >
-            <span className="font-semibold text-primary-900">Read the science — deeper technical detail</span>
-            {expanded ? (
-              <ChevronUp size={18} className="text-primary-600 flex-shrink-0" aria-hidden="true" />
-            ) : (
-              <ChevronDown size={18} className="text-primary-600 flex-shrink-0" aria-hidden="true" />
-            )}
-          </button>
-          {expanded && (
-            <div className="px-6 pb-6 pt-4 space-y-4 text-sm text-primary-700/80 leading-relaxed bg-white">
-              <p>
-                [PLACEHOLDER] Detailed mechanism of action, including molecular pathway, active ingredient characterisation,
-                formulation rationale, and supporting in vitro evidence. Replace this block with validated scientific copy
-                following regulatory review.
-              </p>
-              <p>
-                [PLACEHOLDER] Key references and publications supporting the mechanism. Include DOI links where available.
-              </p>
-            </div>
-          )}
-        </div>
       </div>
     </section>
   )

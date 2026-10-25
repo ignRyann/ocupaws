@@ -8,7 +8,7 @@ import Science    from './components/Science'
 import Evidence   from './components/Evidence'
 import AudienceSections from './components/AudienceSections'
 import Team       from './components/Team'
-import News       from './components/News'
+import LinkedIn   from './components/LinkedIn'
 import Contact    from './components/Contact'
 import Footer     from './components/Footer'
 
@@ -34,7 +34,7 @@ export default function App() {
         <AudienceSections />
         <Science />
         <Evidence />
-        <News />
+        <LinkedIn />
         <Contact />
       </main>
 

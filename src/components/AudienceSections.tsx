@@ -1,10 +1,10 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Stethoscope, Heart, Briefcase,
   TrendingUp, CheckCircle, ShieldOff, BookOpen,
   Eye, AlertTriangle, UserCheck,
   Globe, Lightbulb, BarChart2, Handshake,
-  ChevronDown, ChevronUp, ArrowRight,
+  ArrowRight,
 } from 'lucide-react'
 import { forVets, forOwners, forPharma } from '../content/config'
 
@@ -20,7 +20,6 @@ const TABS: { id: AudienceTab; label: string; Icon: typeof Stethoscope }[] = [
 const vetBenefitIcons = { TrendingUp, CheckCircle, ShieldOff, BookOpen } as const
 
 function VetsPanel() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null)
   return (
     <div className="space-y-12">
       <div className="max-w-2xl">
@@ -44,32 +43,6 @@ function VetsPanel() {
             </div>
           )
         })}
-      </div>
-
-      <div className="max-w-2xl">
-        <h4 className="font-bold text-xl text-primary-900 mb-5">Frequently asked questions</h4>
-        <div className="space-y-3" role="list">
-          {forVets.faq.map((item, i) => (
-            <div key={i} className="border border-warm-200 rounded-2xl overflow-hidden" role="listitem">
-              <button
-                className="w-full flex items-center justify-between px-5 py-4 bg-warm-50 hover:bg-warm-100 transition-colors text-left"
-                onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                aria-expanded={openFaq === i}
-              >
-                <span className="font-medium text-primary-900 text-sm pr-4">{item.q}</span>
-                {openFaq === i
-                  ? <ChevronUp size={16} className="text-primary-500 flex-shrink-0" aria-hidden="true" />
-                  : <ChevronDown size={16} className="text-primary-500 flex-shrink-0" aria-hidden="true" />
-                }
-              </button>
-              {openFaq === i && (
-                <div className="px-5 pb-5 pt-3 bg-white text-sm text-primary-700/70 leading-relaxed">
-                  {item.a}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
       </div>
 
       <div className="bg-gradient-to-br from-primary-900 to-primary-700 rounded-3xl p-8 md:p-10 text-white text-center max-w-2xl">
