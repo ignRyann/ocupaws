@@ -34,7 +34,7 @@ export default function Science() {
               className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
                 activeTab === t.id
                   ? 'bg-primary-600 text-white shadow-sm'
-                  : 'bg-warm-100 text-primary-700 hover:bg-warm-200'
+                  : 'bg-slate-100 text-primary-700 hover:bg-slate-200'
               }`}
             >
               {t.label}
@@ -47,13 +47,13 @@ export default function Science() {
           id={`tabpanel-${tab.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${tab.id}`}
-          className="reveal bg-warm-50 border border-warm-200 rounded-3xl p-8 md:p-10"
+          className="reveal bg-slate-50 border border-slate-200 rounded-3xl p-8 md:p-10"
         >
           <div className="grid md:grid-cols-2 gap-6">
             {tab.content.map((item, i) => (
               <div
                 key={i}
-                className="bg-white rounded-2xl p-6 border border-warm-200/60 shadow-card"
+                className="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-card"
               >
                 <h3 className="font-bold text-primary-900 mb-3 text-base">{item.heading}</h3>
                 <p className="text-primary-700/70 text-sm leading-relaxed">{item.body}</p>

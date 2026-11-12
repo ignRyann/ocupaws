@@ -4,19 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Midnight navy — headings, dark panels and footer; lets the aqua accent pop
         primary: {
-          50:  '#eef7fb',
-          100: '#d4ecf5',
-          200: '#aad9eb',
-          300: '#6cbedd',
-          400: '#2d9ec7',
-          500: '#1480a8',
-          600: '#0D5F78',
-          700: '#0d4e63',
-          800: '#103f50',
-          900: '#123545',
-          950: '#0a2330',
+          50:  '#f2f6fb',
+          100: '#e1eaf5',
+          200: '#c5d5ea',
+          300: '#9bb5d8',
+          400: '#6a8fc0',
+          500: '#4870a6',
+          600: '#2f5689',
+          700: '#24436d',
+          800: '#1b3354',
+          900: '#12233c',
+          950: '#0a1526',
         },
+        // Cool off-white for alternating sections
+        mist: '#f4f7fa',
         aqua: {
           50:  '#f0fbfd',
           100: '#d8f4f9',
@@ -41,18 +44,6 @@ export default {
           700: '#15803d',
           800: '#166534',
           900: '#14532d',
-        },
-        warm: {
-          50:  '#faf9f6',
-          100: '#f3f1eb',
-          200: '#e8e4da',
-          300: '#d5cfc0',
-          400: '#bfb5a0',
-          500: '#a89c84',
-          600: '#8d7f6a',
-          700: '#736655',
-          800: '#5e5347',
-          900: '#4d453c',
         },
       },
       fontFamily: {
@@ -90,13 +81,13 @@ export default {
         },
       },
       boxShadow: {
-        card:  '0 1px 3px 0 rgba(13,95,120,0.08), 0 4px 16px -2px rgba(13,95,120,0.06)',
-        'card-hover': '0 4px 12px 0 rgba(13,95,120,0.12), 0 12px 40px -4px rgba(13,95,120,0.10)',
+        card:  '0 1px 3px 0 rgba(18,35,60,0.06), 0 4px 16px -2px rgba(18,35,60,0.06)',
+        'card-hover': '0 4px 12px 0 rgba(18,35,60,0.10), 0 12px 40px -4px rgba(18,35,60,0.12)',
         glow:  '0 0 30px rgba(43,181,205,0.25)',
       },
       backgroundImage: {
-        'gradient-hero': 'linear-gradient(135deg, #0a2330 0%, #0D5F78 50%, #103f50 100%)',
-        'gradient-subtle': 'linear-gradient(180deg, #f8f7f3 0%, #ffffff 100%)',
+        'gradient-hero': 'linear-gradient(135deg, #0a1526 0%, #1b3354 55%, #12233c 100%)',
+        'gradient-subtle': 'linear-gradient(180deg, #f4f7fa 0%, #ffffff 100%)',
       },
     },
   },

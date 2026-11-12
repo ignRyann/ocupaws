@@ -4,13 +4,13 @@
 
 @layer base {
   :root {
-    --color-primary:   #0D5F78;
+    --color-primary:   #12233c;
     --color-secondary: #2BB5CD;
     --color-accent:    #16a34a;
-    --color-bg:        #f8f7f3;
-    --color-text:      #0F2933;
-    --color-muted:     #546A73;
-    --color-border:    #D4E8ED;
+    --color-bg:        #ffffff;
+    --color-text:      #12233c;
+    --color-muted:     #5b6b82;
+    --color-border:    #e2e8f0;
   }
 
   html {
@@ -20,7 +20,7 @@
   }
 
   body {
-    @apply bg-warm-50 text-primary-900 font-sans;
+    @apply bg-white text-primary-900 font-sans;
   }
 
   *:focus-visible {
@@ -49,19 +49,68 @@
     @apply text-lg md:text-xl text-primary-700/70 leading-relaxed;
   }
 
+  /* ── Scroll reveal ──────────────────────────────────────────────
+     .reveal elements start hidden; useScrollReveal adds .visible (and
+     .revealing while the entrance plays) with a staggered --reveal-delay. */
   .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transform: var(--reveal-from, translate3d(0, 32px, 0));
   }
+
+  .reveal-left  { --reveal-from: translate3d(-48px, 0, 0); }
+  .reveal-right { --reveal-from: translate3d(48px, 0, 0); }
+  .reveal-zoom  { --reveal-from: translate3d(0, 20px, 0) scale(0.94); }
+
+  .reveal.section-heading { filter: blur(8px); }
 
   .reveal.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    filter: none;
+  }
+
+  .reveal.revealing {
+    transition-property: opacity, transform, filter;
+    transition-duration: 0.9s;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Icon tiles pop in just after their card arrives */
+  .reveal .reveal-pop {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg);
+    transition: opacity 0.4s ease-out, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 180ms);
+  }
+
+  /* Connector lines draw across after their step appears */
+  .reveal .reveal-line {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 350ms);
+  }
+
+  .reveal.visible .reveal-pop,
+  .reveal.visible .reveal-line {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal .reveal-pop,
+    .reveal .reveal-line {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
   }
 
   .card-base {
-    @apply bg-white rounded-2xl shadow-card border border-warm-200/60 p-8
+    @apply bg-white rounded-2xl shadow-card border border-slate-200/60 p-8
            transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5;
   }
 
@@ -98,13 +147,19 @@
   }
 
   .placeholder-notice {
-    @apply text-xs text-warm-500 italic mt-1;
+    @apply text-xs text-slate-500 italic mt-1;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Angled bottom-right corner (team cards) */
+  .corner-cut {
+    --cut: 44px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
   }
 
   .animate-delay-100 { animation-delay: 100ms; }
@@ -117,6 +172,6 @@
 
 /* Scrollbar */
 ::-webkit-scrollbar       { width: 6px; }
-::-webkit-scrollbar-track { background: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: #b0cdd6; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #0D5F78; }
+::-webkit-scrollbar-track { background: #f4f7fa; }
+::-webkit-scrollbar-thumb { background: #c5d5ea; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2f5689; }

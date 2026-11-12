@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  Stethoscope, Heart, Briefcase,
-  TrendingUp, CheckCircle, ShieldOff, BookOpen,
-  Eye, AlertTriangle, UserCheck,
-  Globe, Lightbulb, BarChart2, Handshake,
-  ArrowRight,
+  Stethoscope, Heart, Briefcase, ArrowRight,
+  Pill, Repeat, UserX, ShieldAlert, Layers, Leaf, Droplet, Timer,
+  Frown, Hand, ShieldCheck, Feather, PawPrint,
+  Copy, TrendingDown, Unlock, AlertTriangle, Target, Shuffle, FlaskConical,
 } from 'lucide-react'
-import { forVets, forOwners, forPharma } from '../content/config'
+import { forVets, forOwners, forPharma, type AudienceContent } from '../content/config'
+import { useScrollRevealGroup } from '../hooks/useScrollReveal'
+import YouTubeEmbed from './ui/YouTubeEmbed'
 
 export type AudienceTab = 'vets' | 'owners' | 'pharma'
 
@@ -16,141 +17,157 @@ const TABS: { id: AudienceTab; label: string; Icon: typeof Stethoscope }[] = [
   { id: 'pharma', label: 'For Pharma',         Icon: Briefcase },
 ]
 
-// ─── Vets content ─────────────────────────────────────────────
-const vetBenefitIcons = { TrendingUp, CheckCircle, ShieldOff, BookOpen } as const
+// ─── Panel content ────────────────────────────────────────────
+const pointIcons = {
+  Pill, Repeat, UserX, ShieldAlert, Layers, Leaf, Droplet, Timer,
+  Frown, Hand, ShieldCheck, Feather, PawPrint,
+  Copy, TrendingDown, Unlock, AlertTriangle, Target, Shuffle, FlaskConical,
+} as const
 
-function VetsPanel() {
+type Point = AudienceContent['challenges']['points'][number]
+
+function ChallengeCard({ point, label }: { point: Point; label?: string }) {
+  const Icon = pointIcons[point.icon as keyof typeof pointIcons]
+  return (
+    <div className="reveal reveal-left flex gap-4 p-5 rounded-2xl bg-white border border-slate-200">
+      <div className="reveal-pop w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+        <Icon size={18} className="text-slate-400" aria-hidden="true" />
+      </div>
+      <div>
+        {label && <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1 md:hidden">{label}</p>}
+        <h5 className="font-semibold text-primary-900 mb-1">{point.title}</h5>
+        <p className="text-primary-700/60 text-sm leading-relaxed">{point.body}</p>
+      </div>
+    </div>
+  )
+}
+
+function SolutionCard({ point, label }: { point: Point; label?: string }) {
+  const Icon = pointIcons[point.icon as keyof typeof pointIcons]
+  return (
+    <div className="reveal reveal-right flex gap-4 p-5 rounded-2xl bg-gradient-to-br from-primary-900 to-primary-700 text-white shadow-card">
+      <div className="reveal-pop w-10 h-10 rounded-xl bg-aqua-500/20 flex items-center justify-center flex-shrink-0">
+        <Icon size={18} className="text-aqua-300" aria-hidden="true" />
+      </div>
+      <div>
+        {label && <p className="text-[11px] font-semibold uppercase tracking-wider text-aqua-300 mb-1 md:hidden">{label}</p>}
+        <h5 className="font-semibold mb-1 flex items-center gap-2 flex-wrap">
+          {point.title}
+          {point.badge && <span className="badge bg-aqua-500 text-white">{point.badge}</span>}
+        </h5>
+        <p className="text-white/70 text-sm leading-relaxed">{point.body}</p>
+      </div>
+    </div>
+  )
+}
+
+function ColumnHeading({ heading, intro, className = '' }: { heading: string; intro: string; className?: string }) {
+  return (
+    <div className={className}>
+      <h4 className="font-bold text-lg text-primary-900 mb-1.5">{heading}</h4>
+      <p className="text-primary-700/60 text-sm leading-relaxed">{intro}</p>
+    </div>
+  )
+}
+
+function AudiencePanel({ content }: { content: AudienceContent }) {
+  const { challenges, solutions, cta } = content
+
   return (
     <div className="space-y-12">
-      <div className="max-w-2xl">
-        <p className="eyebrow mb-3">{forVets.eyebrow}</p>
-        <h3 className="text-2xl md:text-3xl font-bold text-primary-900 mb-4">{forVets.heading}</h3>
-        <p className="text-primary-700/70 leading-relaxed">{forVets.subtext}</p>
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-5">
-        {forVets.benefits.map((b, i) => {
-          const Icon = vetBenefitIcons[b.icon as keyof typeof vetBenefitIcons]
-          return (
-            <div key={i} className="flex gap-4 p-6 rounded-2xl bg-primary-50 border border-primary-100">
-              <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Icon size={18} className="text-white" aria-hidden="true" />
-              </div>
-              <div>
-                <h4 className="font-bold text-primary-900 mb-1.5">{b.title}</h4>
-                <p className="text-primary-700/70 text-sm leading-relaxed">{b.body}</p>
-              </div>
+      {/* Intro + video */}
+      <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="reveal reveal-left">
+          <p className="eyebrow mb-3">{content.eyebrow}</p>
+          <h3 className="text-2xl md:text-3xl font-bold text-primary-900 mb-4">{content.heading}</h3>
+          <p className="text-primary-700/70 leading-relaxed">{content.subtext}</p>
+          {content.disclaimer && (
+            <div className="mt-6 bg-amber-50 border border-amber-200 rounded-2xl px-5 py-3.5 flex items-start gap-3">
+              <AlertTriangle size={18} className="text-amber-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-amber-800 text-sm leading-relaxed font-medium" role="note">{content.disclaimer}</p>
             </div>
-          )
-        })}
+          )}
+        </div>
+        <div className="reveal reveal-right">
+          <YouTubeEmbed id={content.video.id} title={content.video.title} />
+        </div>
       </div>
 
-      <div className="bg-gradient-to-br from-primary-900 to-primary-700 rounded-3xl p-8 md:p-10 text-white text-center max-w-2xl">
-        <h4 className="font-bold text-xl mb-3">{forVets.ctaHeading}</h4>
-        <p className="text-white/70 text-sm mb-6 leading-relaxed">
-          Register your interest to receive our full veterinary data package and updates on availability.
-        </p>
-        <a
-          href="#contact"
-          onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-aqua-500 text-white font-semibold text-sm hover:bg-aqua-400 transition-colors"
-        >
-          Request veterinary information
-        </a>
+      {/* Challenges → solutions */}
+      {content.paired ? (
+        // Each challenge sits beside the solution that answers it
+        <div>
+          <div className="hidden md:grid grid-cols-[1fr_3rem_1fr] gap-x-4 mb-5">
+            <ColumnHeading className="reveal reveal-left" heading={challenges.heading} intro={challenges.intro} />
+            <div />
+            <ColumnHeading className="reveal reveal-right" heading={solutions.heading} intro={solutions.intro} />
+          </div>
+          <div className="space-y-4">
+            {challenges.points.map((point, i) => (
+              <div key={point.title} className="grid md:grid-cols-[1fr_3rem_1fr] gap-x-4 gap-y-2 items-stretch">
+                <ChallengeCard point={point} label="Market gap" />
+                {/* Connector — points down when stacked on mobile */}
+                <div className="flex items-center justify-center" aria-hidden="true">
+                  <div className="w-9 h-9 rounded-full bg-aqua-500 text-white flex items-center justify-center shadow-glow rotate-90 md:rotate-0">
+                    <ArrowRight size={16} />
+                  </div>
+                </div>
+                <SolutionCard point={solutions.points[i]} label="OcuPaws" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        // Two independent columns: the problems, then how OcuPaws helps
+        <div className="grid md:grid-cols-2 gap-x-8 gap-y-10">
+          <div className="space-y-4">
+            <ColumnHeading className="reveal reveal-left mb-1" heading={challenges.heading} intro={challenges.intro} />
+            {challenges.points.map((point) => <ChallengeCard key={point.title} point={point} />)}
+            {challenges.outro && (
+              <p className="reveal reveal-left text-primary-700/70 text-sm leading-relaxed italic border-l-2 border-slate-300 pl-4">
+                {challenges.outro}
+              </p>
+            )}
+          </div>
+          <div className="space-y-4">
+            <ColumnHeading className="reveal reveal-right mb-1" heading={solutions.heading} intro={solutions.intro} />
+            {solutions.points.map((point) => <SolutionCard key={point.title} point={point} />)}
+          </div>
+        </div>
+      )}
+
+      {/* Research network CTA */}
+      <div className="reveal max-w-3xl mx-auto bg-gradient-to-r from-primary-600 to-aqua-600 rounded-3xl p-8 md:p-10 text-white text-center">
+        <h4 className="font-bold text-2xl mb-2">{cta.heading}</h4>
+        <p className="text-aqua-100 font-medium mb-3">{cta.subheading}</p>
+        <p className="text-white/80 text-sm leading-relaxed mb-7 max-w-xl mx-auto">{cta.body}</p>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href={cta.survey.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-primary-800 font-semibold text-sm hover:bg-white/90 transition-colors"
+          >
+            {cta.survey.label}
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
+          <a
+            href={cta.contact.href}
+            onClick={(e) => { e.preventDefault(); document.querySelector(cta.contact.href)?.scrollIntoView({ behavior: 'smooth' }) }}
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 text-white font-semibold text-sm border border-white/30 hover:bg-white/20 transition-colors"
+          >
+            {cta.contact.label}
+          </a>
+        </div>
       </div>
     </div>
   )
 }
 
-// ─── Owners content ───────────────────────────────────────────
-const ownerCardIcons = { Eye, AlertTriangle, UserCheck } as const
-
-function OwnersPanel() {
-  return (
-    <div className="space-y-10">
-      <div className="max-w-2xl">
-        <p className="eyebrow mb-3">{forOwners.eyebrow}</p>
-        <h3 className="text-2xl md:text-3xl font-bold text-primary-900 mb-4">{forOwners.heading}</h3>
-        <p className="text-primary-700/70 leading-relaxed">{forOwners.subtext}</p>
-      </div>
-
-      <div className="max-w-2xl bg-amber-50 border border-amber-200 rounded-2xl px-6 py-4 flex items-start gap-3">
-        <AlertTriangle size={18} className="text-amber-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="text-amber-800 text-sm leading-relaxed font-medium" role="alert">
-          {forOwners.disclaimer}
-        </p>
-      </div>
-
-      <div className="grid md:grid-cols-3 gap-5">
-        {forOwners.cards.map((card, i) => {
-          const Icon = ownerCardIcons[card.icon as keyof typeof ownerCardIcons]
-          return (
-            <div key={i} className="card-base">
-              <div className="w-10 h-10 rounded-xl bg-aqua-100 flex items-center justify-center mb-4">
-                <Icon size={18} className="text-aqua-600" aria-hidden="true" />
-              </div>
-              <h4 className="font-bold text-primary-900 mb-2">{card.title}</h4>
-              <p className="text-primary-700/70 text-sm leading-relaxed">{card.body}</p>
-            </div>
-          )
-        })}
-      </div>
-
-      <div className="max-w-sm bg-white border border-warm-200 rounded-3xl p-8 text-center shadow-card">
-        <h4 className="font-bold text-lg text-primary-900 mb-2">{forOwners.cta.label}</h4>
-        <p className="text-primary-700/70 text-sm leading-relaxed mb-5">{forOwners.cta.body}</p>
-        <a href="https://www.vetster.com" target="_blank" rel="noopener noreferrer" className="btn-primary">
-          Find a veterinarian
-        </a>
-        <p className="mt-3 text-xs text-warm-400">OcuPaws is not yet available.</p>
-      </div>
-    </div>
-  )
-}
-
-// ─── Pharma content ───────────────────────────────────────────
-const pharmaIcons = { Globe, Lightbulb, BarChart2, Handshake } as const
-
-function PharmaPanel() {
-  return (
-    <div className="space-y-10">
-      <div className="max-w-2xl">
-        <p className="eyebrow mb-3">{forPharma.eyebrow}</p>
-        <h3 className="text-2xl md:text-3xl font-bold text-primary-900 mb-4">{forPharma.heading}</h3>
-        <p className="text-primary-700/70 leading-relaxed">{forPharma.subtext}</p>
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-5">
-        {forPharma.pillars.map((pillar, i) => {
-          const Icon = pharmaIcons[pillar.icon as keyof typeof pharmaIcons]
-          return (
-            <div key={i} className="card-base flex gap-5">
-              <div className="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Icon size={18} className="text-primary-600" aria-hidden="true" />
-              </div>
-              <div>
-                <h4 className="font-bold text-primary-900 mb-2">{pillar.title}</h4>
-                <p className="text-primary-700/70 text-sm leading-relaxed">{pillar.body}</p>
-              </div>
-            </div>
-          )
-        })}
-      </div>
-
-      <div className="max-w-2xl bg-gradient-to-r from-primary-600 to-aqua-600 rounded-3xl p-8 md:p-10 text-white text-center">
-        <h4 className="font-bold text-xl mb-3">{forPharma.cta.heading}</h4>
-        <p className="text-white/80 text-sm leading-relaxed mb-6">{forPharma.cta.body}</p>
-        <a
-          href={forPharma.cta.href}
-          onClick={(e) => { e.preventDefault(); document.querySelector(forPharma.cta.href)?.scrollIntoView({ behavior: 'smooth' }) }}
-          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-primary-800 font-semibold text-sm hover:bg-white/90 transition-colors"
-        >
-          {forPharma.cta.label}
-          <ArrowRight size={15} aria-hidden="true" />
-        </a>
-      </div>
-    </div>
-  )
+const PANEL_CONTENT: Record<AudienceTab, AudienceContent> = {
+  vets:   forVets,
+  owners: forOwners,
+  pharma: forPharma,
 }
 
 // ─── Combined section ─────────────────────────────────────────
@@ -159,6 +176,7 @@ export default function AudienceSections() {
   const [animating, setAnimating] = useState(false)
   const prevTab = useRef<AudienceTab>('vets')
   const sectionRef = useRef<HTMLElement>(null)
+  const containerRef = useScrollRevealGroup<HTMLDivElement>()
 
   // Listen for external tab-switch events (from nav + audience router)
   useEffect(() => {
@@ -190,7 +208,7 @@ export default function AudienceSections() {
     <section
       ref={sectionRef}
       id="audience-sections"
-      className="section-pad bg-warm-50 relative"
+      className="section-pad bg-mist relative"
       aria-label="Audience sections"
     >
       {/* Invisible anchors so header nav links still scroll here */}
@@ -198,10 +216,10 @@ export default function AudienceSections() {
       <div id="for-owners" className="absolute top-0" aria-hidden="true" />
       <div id="for-pharma" className="absolute top-0" aria-hidden="true" />
 
-      <div className="section-container">
+      <div className="section-container" ref={containerRef}>
         {/* Tab bar */}
         <div
-          className="flex flex-col sm:flex-row gap-2 sm:gap-1 bg-white border border-warm-200 rounded-2xl p-1.5 mb-12 max-w-xl mx-auto shadow-card"
+          className="reveal flex flex-col sm:flex-row gap-2 sm:gap-1 bg-white border border-slate-200 rounded-2xl p-1.5 mb-12 max-w-xl mx-auto shadow-card"
           role="tablist"
           aria-label="Audience"
         >
@@ -240,9 +258,7 @@ export default function AudienceSections() {
             transition: 'opacity 0.18s ease-out, transform 0.18s ease-out',
           }}
         >
-          {activeTab === 'vets'   && <VetsPanel />}
-          {activeTab === 'owners' && <OwnersPanel />}
-          {activeTab === 'pharma' && <PharmaPanel />}
+          <AudiencePanel key={activeTab} content={PANEL_CONTENT[activeTab]} />
         </div>
       </div>
     </section>

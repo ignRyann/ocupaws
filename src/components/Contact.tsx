@@ -85,7 +85,7 @@ export default function Contact() {
 
         <div className="grid lg:grid-cols-5 gap-10 max-w-5xl mx-auto">
           {/* Sidebar */}
-          <div className="reveal lg:col-span-2 space-y-4">
+          <div className="reveal reveal-left lg:col-span-2 space-y-4">
             <h3 className="font-bold text-primary-900 mb-3">I am a…</h3>
             {contact.paths.map((path) => {
               const Icon = iconMap[path.icon as keyof typeof iconMap]
@@ -97,7 +97,7 @@ export default function Contact() {
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 ${
                     form.audience === path.value
                       ? 'border-primary-500 bg-primary-50 text-primary-700'
-                      : 'border-warm-200 bg-warm-50 text-primary-700 hover:border-primary-300 hover:bg-primary-50/50'
+                      : 'border-slate-200 bg-slate-50 text-primary-700 hover:border-primary-300 hover:bg-primary-50/50'
                   }`}
                   aria-pressed={form.audience === path.value}
                 >
@@ -125,7 +125,7 @@ export default function Contact() {
             ref={formRef}
             onSubmit={handleSubmit}
             noValidate
-            className="reveal lg:col-span-3 space-y-5"
+            className="reveal reveal-right lg:col-span-3 space-y-5"
             aria-label="Contact form"
           >
             {/* Name */}
@@ -142,9 +142,9 @@ export default function Contact() {
                 aria-required="true"
                 aria-describedby={errors.name ? 'cf-name-err' : undefined}
                 aria-invalid={!!errors.name}
-                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-warm-50 placeholder-warm-400
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-slate-50 placeholder-slate-400
                   focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 transition-all ${
-                  errors.name ? 'border-red-400 bg-red-50' : 'border-warm-300'
+                  errors.name ? 'border-red-400 bg-red-50' : 'border-slate-300'
                 }`}
                 placeholder="Your full name"
               />
@@ -165,9 +165,9 @@ export default function Contact() {
                 aria-required="true"
                 aria-describedby={errors.email ? 'cf-email-err' : undefined}
                 aria-invalid={!!errors.email}
-                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-warm-50 placeholder-warm-400
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-slate-50 placeholder-slate-400
                   focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 transition-all ${
-                  errors.email ? 'border-red-400 bg-red-50' : 'border-warm-300'
+                  errors.email ? 'border-red-400 bg-red-50' : 'border-slate-300'
                 }`}
                 placeholder="you@example.com"
               />
@@ -185,7 +185,7 @@ export default function Contact() {
                 autoComplete="organization"
                 value={form.organisation}
                 onChange={(e) => set('organisation', e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-warm-300 text-sm text-primary-900 bg-warm-50 placeholder-warm-400
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-primary-900 bg-slate-50 placeholder-slate-400
                   focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 transition-all"
                 placeholder="Veterinary practice, university, company…"
               />
@@ -211,9 +211,9 @@ export default function Contact() {
                 aria-required="true"
                 aria-describedby={errors.message ? 'cf-message-err' : undefined}
                 aria-invalid={!!errors.message}
-                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-warm-50 placeholder-warm-400
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-slate-50 placeholder-slate-400
                   focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 transition-all resize-none ${
-                  errors.message ? 'border-red-400 bg-red-50' : 'border-warm-300'
+                  errors.message ? 'border-red-400 bg-red-50' : 'border-slate-300'
                 }`}
                 placeholder="How can we help you?"
               />
@@ -230,7 +230,7 @@ export default function Contact() {
                 aria-required="true"
                 aria-describedby={errors.consent ? 'cf-consent-err' : undefined}
                 aria-invalid={!!errors.consent}
-                className="mt-0.5 w-4 h-4 rounded border-warm-300 text-primary-600 focus:ring-primary-500 flex-shrink-0"
+                className="mt-0.5 w-4 h-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500 flex-shrink-0"
               />
               <label htmlFor="cf-consent" className="text-xs text-primary-700/70 leading-relaxed">
                 I consent to OcuPaws contacting me about this enquiry and related updates. View our{' '}

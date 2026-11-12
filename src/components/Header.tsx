@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X } from 'lucide-react'
 import { nav, siteConfig } from '../content/config'
 import type { AudienceTab } from './AudienceSections'
@@ -13,11 +13,22 @@ export default function Header() {
   const [scrolled,     setScrolled]     = useState(false)
   const [mobileOpen,   setMobileOpen]   = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  const progressRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24)
+      // Page scroll progress bar — written straight to the DOM to avoid re-rendering on every scroll
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
+    }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   // Active section tracking
@@ -55,7 +66,7 @@ export default function Header() {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-warm-200/60' : 'bg-transparent'
+          scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/60' : 'bg-transparent'
         }`}
       >
         <div className="section-container">
@@ -72,7 +83,7 @@ export default function Header() {
                 aria-hidden="true"
                 className="flex-shrink-0"
               >
-                <circle cx="18" cy="18" r="17" fill="#0D5F78"/>
+                <circle cx="18" cy="18" r="17" fill="#1b3354"/>
                 <circle cx="18" cy="18" r="10" fill="none" stroke="#2BB5CD" strokeWidth="1.5"/>
                 <circle cx="18" cy="18" r="5.5" fill="#2BB5CD" opacity="0.9"/>
                 <circle cx="18" cy="18" r="2.5" fill="white"/>
@@ -100,7 +111,7 @@ export default function Header() {
                       scrolled
                         ? isActive
                           ? 'text-primary-600 bg-primary-50'
-                          : 'text-primary-700 hover:text-primary-900 hover:bg-warm-100'
+                          : 'text-primary-700 hover:text-primary-900 hover:bg-slate-100'
                         : isActive
                           ? 'text-white bg-white/15'
                           : 'text-white/80 hover:text-white hover:bg-white/10'
@@ -128,7 +139,7 @@ export default function Header() {
               <button
                 className={`lg:hidden p-2 rounded-lg transition-colors ${
                   scrolled
-                    ? 'text-primary-700 hover:bg-warm-100'
+                    ? 'text-primary-700 hover:bg-slate-100'
                     : 'text-white hover:bg-white/10'
                 }`}
                 onClick={() => setMobileOpen(true)}
@@ -140,6 +151,14 @@ export default function Header() {
             </div>
           </div>
         </div>
+
+        {/* Scroll progress */}
+        <div
+          ref={progressRef}
+          className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-gradient-to-r from-aqua-500 to-aqua-300"
+          style={{ transform: 'scaleX(0)' }}
+          aria-hidden="true"
+        />
       </header>
 
       {/* Mobile drawer */}
@@ -164,11 +183,11 @@ export default function Header() {
           className={`absolute inset-y-0 right-0 w-full max-w-xs bg-white shadow-2xl flex flex-col
             transition-transform duration-300 ${mobileOpen ? 'translate-x-0' : 'translate-x-full'}`}
         >
-          <div className="flex items-center justify-between px-6 h-16 border-b border-warm-200">
+          <div className="flex items-center justify-between px-6 h-16 border-b border-slate-200">
             <span className="font-bold text-lg text-primary-900">OcuPaws</span>
             <button
               onClick={() => setMobileOpen(false)}
-              className="p-2 rounded-lg text-primary-600 hover:bg-warm-100"
+              className="p-2 rounded-lg text-primary-600 hover:bg-slate-100"
               aria-label="Close menu"
             >
               <X size={20} />
@@ -188,7 +207,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="p-6 border-t border-warm-200">
+          <div className="p-6 border-t border-slate-200">
             <a
               href={nav.cta.href}
               onClick={(e) => { e.preventDefault(); handleNav(nav.cta.href) }}

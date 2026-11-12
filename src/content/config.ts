@@ -4,6 +4,14 @@
 //  Fields marked [PLACEHOLDER] require real content from client.
 // ─────────────────────────────────────────────────────────────
 
+import anton    from '../img/team/anton-packiyanathar.jpg'
+import barbara  from '../img/team/barbara-ciani.jpg'
+import mihriban from '../img/team/mihriban-tuna.jpg'
+import pete     from '../img/team/pete-monk.jpg'
+import sheffieldLogo from '../img/logos/sheffield.png'
+import bbsrcLogo     from '../img/logos/bbsrc.png'
+import icureLogo     from '../img/logos/icure-explore.png'
+
 export const siteConfig = {
   name: 'OcuPaws',
   tagline: 'One Drop. Fast Healing. Powerful Protection.',
@@ -21,12 +29,11 @@ export const siteConfig = {
 
 export const nav = {
   links: [
-    { label: 'About',              href: '#about' },
     { label: 'For Vets',           href: '#for-vets' },
     { label: 'For Animal Owners',  href: '#for-owners' },
     { label: 'For Pharma',         href: '#for-pharma' },
     { label: 'Science',            href: '#science' },
-    { label: 'Evidence',           href: '#evidence' },
+    { label: 'About',              href: '#about' },
     { label: 'Contact',            href: '#contact' },
   ],
   cta: { label: 'Get in touch', href: '#contact' },
@@ -251,198 +258,171 @@ export const science = {
   ],
 }
 
-export const evidence = {
-  eyebrow: 'Evidence',
-  heading: 'Evidence at a glance.',
-  subtext:
-    'The following is a placeholder summary of studies in development. Data will be updated as results are published and validated.',
-  studies: [
-    {
-      type:       'Preclinical',
-      title:      '[PLACEHOLDER] In Vitro Antimicrobial Efficacy Study',
-      animals:    'In vitro model',
-      finding:    '[PLACEHOLDER] Significant reduction in colony-forming units of key ocular pathogens vs. untreated control.',
-      status:     'Completed',
-      link:       null,
-    },
-    {
-      type:       'Preclinical',
-      title:      '[PLACEHOLDER] Corneal Wound Healing Study — Rabbit Model',
-      animals:    'Rabbit (New Zealand White)',
-      finding:    '[PLACEHOLDER] Accelerated re-epithelialisation observed at [X] hours vs. control (p<0.05).',
-      status:     'Completed',
-      link:       null,
-    },
-    {
-      type:       'Preclinical',
-      title:      '[PLACEHOLDER] Tolerability and Safety Assessment',
-      animals:    'Canine model',
-      finding:    '[PLACEHOLDER] Excellent local ocular tolerability. No significant adverse events observed at therapeutic dose.',
-      status:     'Completed',
-      link:       null,
-    },
-    {
-      type:       'Clinical',
-      title:      '[PLACEHOLDER] Veterinary Field Study — Canine Corneal Ulcers',
-      animals:    'Dog (companion animal)',
-      finding:    '[PLACEHOLDER] Pending. Enrolling Q[X] [YEAR]. Primary endpoint: time to complete ulcer resolution.',
-      status:     'Planned',
-      link:       null,
-    },
-  ],
+// ─── Audience tabs (vets / owners / pharma) ──────────────────
+// Content from ocupaws.com/im-a-vet/, /i-own-or-care-for-animals/ and /im-from-pharma/
+
+interface AudiencePoint { icon: string; title: string; body: string; badge?: string }
+
+export interface AudienceContent {
+  eyebrow:    string
+  heading:    string
+  subtext:    string
+  video:      { id: string; title: string }
+  disclaimer?: string
+  challenges: { heading: string; intro: string; outro?: string; points: AudiencePoint[] }
+  solutions:  { heading: string; intro: string; points: AudiencePoint[] }
+  // true when each challenge lines up with the solution at the same position
+  paired:     boolean
+  cta: {
+    heading:    string
+    subheading: string
+    body:       string
+    survey:     { label: string; href: string }
+    contact:    { label: string; href: string }
+  }
 }
 
-export const forVets = {
+const researchSurvey = { label: 'Take our survey', href: 'https://research.typeform.com/to/BB1peXtO' }
+const researchBody =
+  'We’re developing OcuPaws to make eye care simpler, safer, and more effective for vets, animals, and owners. If you’re interested, take our short survey or get in touch.'
+
+export const forVets: AudienceContent = {
   eyebrow: 'For veterinary professionals',
-  heading: 'A better option for your patients.',
+  heading: 'Simplify eye treatments. Improve outcomes. Reduce stress.',
   subtext:
-    'OcuPaws offers veterinarians a practical, science-backed alternative to conventional antibiotic eye drops—designed to improve outcomes while addressing the growing challenge of antimicrobial resistance in veterinary practice.',
-  benefits: [
-    {
-      icon:    'TrendingUp',
-      title:   'Better patient outcomes',
-      body:    'Dual-action formulation that addresses both infection control and healing support simultaneously.',
-    },
-    {
-      icon:    'CheckCircle',
-      title:   'Easy to administer',
-      body:    'A single drop, simple dosing regimen, with a practical delivery format suitable for in-practice use and owner home administration.',
-    },
-    {
-      icon:    'ShieldOff',
-      title:   'Reduces antibiotic burden',
-      body:    'Provide effective treatment without contributing to antimicrobial resistance—an increasingly important consideration for practice and regulatory compliance.',
-    },
-    {
-      icon:    'BookOpen',
-      title:   'Evidence-based',
-      body:    'Backed by preclinical data, with ongoing clinical veterinary studies. Full scientific documentation available on request.',
-    },
-  ],
-  faq: [
-    {
-      q: 'What species is OcuPaws indicated for?',
-      a: '[PLACEHOLDER] OcuPaws is being developed for use in companion animals (dogs and cats), equine, and livestock species. Target indications and species will be confirmed following regulatory review.',
-    },
-    {
-      q: 'Is OcuPaws available to prescribe now?',
-      a: '[PLACEHOLDER] OcuPaws is currently in [development stage]. It is not yet available for clinical use. Register your interest to receive updates on availability and early-access veterinary programmes.',
-    },
-    {
-      q: 'How does OcuPaws compare to existing antibiotic eye drops?',
-      a: '[PLACEHOLDER] Unlike conventional antibiotic eye drops, OcuPaws combines healing support with non-antibiotic infection protection. Comparative data will be shared as clinical studies are completed.',
-    },
-    {
-      q: 'What clinical evidence supports OcuPaws?',
-      a: '[PLACEHOLDER] Preclinical data demonstrates [efficacy outcomes]. Clinical field studies are planned or underway. See the Evidence section for a summary, or contact us for the full data package.',
-    },
-    {
-      q: 'How do I access veterinary information or register for updates?',
-      a: "Complete the 'Request veterinary information' form below, or email us directly. We'll get back to you promptly with our current data package and updates.",
-    },
-  ],
-  ctaHeading: 'Request veterinary information',
+    'OcuPaws is a dual-action, non-antibiotic ophthalmic treatment that promotes healing and prevents bacterial adhesion – without irritation, repeat applications, or added complexity.',
+  video: { id: 'QaeD0D8Ux5I', title: 'OcuPaws – Pharma & Vets' },
+  challenges: {
+    heading: 'The challenge vets face',
+    intro:   'Treating corneal ulcers and infections is often complicated. Veterinary eye care comes with a few persistent issues:',
+    points: [
+      { icon: 'Pill',        title: 'Multiple medications', body: 'Treating infection, pain, and healing often requires separate products – adding time and cost.' },
+      { icon: 'Repeat',      title: 'Repeat dosing',        body: 'Frequent applications increase animal stress and reduce client follow-through.' },
+      { icon: 'UserX',       title: 'Low compliance',       body: 'Nervous pets and overwhelmed owners often fail to stick to treatment plans.' },
+      { icon: 'ShieldAlert', title: 'Resistance risk',      body: 'Overreliance on antibiotics raises long-term concerns with few new alternatives available.' },
+    ],
+  },
+  solutions: {
+    heading: 'A simpler, smarter way to treat corneal injuries and infections',
+    intro:   'We are developing a dual-action, non-antibiotic eye drop that heals and protects – without irritation or repeat dosing.',
+    points: [
+      { icon: 'Layers',  title: 'Dual-action effect',              body: 'Promotes corneal healing and prevents bacterial adhesion – without needing to kill the bacteria directly.' },
+      { icon: 'Leaf',    title: 'Non-antibiotic & gentle',         body: 'A host-targeted, non-irritating formula that can be used alone or safely alongside antibiotics.' },
+      { icon: 'Droplet', title: 'Fewer applications, less stress', body: 'Minimises handling and dosing frequency – improving compliance and reducing trauma for animals and owners.' },
+      { icon: 'Timer',   title: 'No washout period',               body: 'Safe for food-producing animals and allows quicker return to productivity.' },
+    ],
+  },
+  paired: false,
+  cta: {
+    heading:    'Join our research network',
+    subheading: 'If this sounds relevant — we want to hear from you.',
+    body:       researchBody,
+    survey:     researchSurvey,
+    contact:    { label: 'Get in touch', href: '#contact' },
+  },
 }
 
-export const forOwners = {
-  eyebrow:   'For animal owners',
-  heading:   "Caring for your animal's eyes.",
+export const forOwners: AudienceContent = {
+  eyebrow: 'For animal owners',
+  heading: 'Safer, simpler eye care for the animals you love and rely on.',
   subtext:
-    'We understand how worrying it can be when your pet or animal has an eye problem. OcuPaws is being developed to give veterinarians—and animals—a better option.',
+    'OcuPaws is a new, non-antibiotic eye treatment designed to heal injuries and prevent infection – with fewer applications and no irritation.',
+  video: { id: 'uCmdRU2tSXs', title: 'OcuPaws – Owners' },
   disclaimer:
     'Always consult a qualified veterinary professional before using or changing any treatment for your animal. OcuPaws is not yet available for use.',
-  cards: [
-    {
-      icon:  'Eye',
-      title: 'What is OcuPaws?',
-      body:  'OcuPaws is a new type of eye drop designed to support healing and protect against infection—without conventional antibiotics. It\'s being developed for use in pets and livestock.',
-    },
-    {
-      icon:  'AlertTriangle',
-      title: 'When might it be relevant?',
-      body:  'OcuPaws is intended for corneal injuries and infections—including scratches, ulcers, and bacterial keratitis. If your animal has a red, cloudy, or painful eye, see your vet straight away.',
-    },
-    {
-      icon:  'UserCheck',
-      title: 'Why speak to your vet?',
-      body:  'Eye conditions in animals can worsen quickly. A veterinary examination is essential to diagnose the problem, rule out more serious causes, and recommend the right treatment.',
-    },
-  ],
+  challenges: {
+    heading: 'The challenge owners face',
+    intro:   'Caring for animal eye injuries is often frustrating and stressful. Whether it’s your family pet or a working animal, treating eye infections and injuries is rarely easy. Most treatments:',
+    outro:   'The result? A cycle of stress, struggle, and often incomplete recovery. For many owners, it becomes a balancing act between what’s practical, what’s effective, and what’s humane.',
+    points: [
+      { icon: 'Repeat', title: 'Frequent applications',          body: 'Many treatments require multiple doses a day, which can be hard to manage and easy to miss.' },
+      { icon: 'Frown',  title: 'Discomfort or stinging',         body: 'Some drops cause irritation or burning, making animals even more reluctant to cooperate.' },
+      { icon: 'Hand',   title: 'Difficult administration',       body: 'Holding down a stressed pet or handling a restless animal isn’t just tricky – it can be distressing or even dangerous.' },
+      { icon: 'Pill',   title: 'Heavy reliance on antibiotics',  body: 'Overuse of antibiotics is a growing concern, and not every case requires them. Yet, few alternatives exist.' },
+    ],
+  },
+  solutions: {
+    heading: 'A new kind of eye treatment that heals and protects – without the fuss',
+    intro:   'OcuPaws is being developed as an easy-to-use, non-antibiotic eye drop that helps animals heal faster and feel better – without stinging, stress, or complicated routines.',
+    points: [
+      { icon: 'ShieldCheck', title: 'Heals and protects',         body: 'Supports natural healing while helping prevent eye infections from taking hold in the first place.' },
+      { icon: 'Feather',     title: 'Gentle and non-stinging',    body: 'Comfortable for animals – no burning, no resistance when applying.' },
+      { icon: 'Droplet',     title: 'Fewer doses, easier care',   body: 'You won’t need to apply drops constantly – making it less stressful for both you and your animal.' },
+      { icon: 'PawPrint',    title: 'Safe for all animals',       body: 'Designed for use in pets and livestock – with no washout period needed for food-producing animals.' },
+    ],
+  },
+  paired: false,
   cta: {
-    label: 'Speak to your vet',
-    body:  'If your animal is showing signs of an eye problem, please contact your veterinary practice for an urgent appointment.',
+    heading:    'Register your interest',
+    subheading: 'If this sounds relevant — we want to hear from you.',
+    body:       researchBody,
+    survey:     researchSurvey,
+    contact:    { label: 'Get in touch', href: '#contact' },
   },
 }
 
-export const forPharma = {
+export const forPharma: AudienceContent = {
   eyebrow: 'For pharma & partners',
-  heading: 'A compelling commercial and licensing opportunity.',
+  heading: 'A new veterinary eye therapy with a novel mechanism of action.',
   subtext:
-    'OcuPaws represents a differentiated platform in a growing animal-health market, with a clear regulatory pathway, unmet clinical need, and strong commercial potential.',
-  pillars: [
-    {
-      icon:  'Globe',
-      title: 'Large and growing market',
-      body:  '[PLACEHOLDER] The global veterinary ophthalmic therapeutics market is valued at $[X]Bn and projected to grow at [X]% CAGR through [YEAR], driven by increased pet ownership and antimicrobial stewardship requirements.',
-    },
-    {
-      icon:  'Lightbulb',
-      title: 'Differentiated platform',
-      body:  'Dual-action, non-antibiotic mechanism addresses a clear gap left by current antibiotic-only approaches. Strong IP position across formulation and mechanism.',
-    },
-    {
-      icon:  'BarChart2',
-      title: 'Development stage',
-      body:  '[PLACEHOLDER] Currently at [stage]. Key milestones: [milestone 1], [milestone 2], [regulatory target]. Seeking partners for [co-development / licensing / distribution].',
-    },
-    {
-      icon:  'Handshake',
-      title: 'Partnership models',
-      body:  'Open to licensing, co-development, and distribution partnerships across all target markets. Exclusive regional arrangements considered. Contact us to discuss.',
-    },
-  ],
+    'OcuPaws is a dual-action, host-targeted eye treatment for animal infections and injuries, antibiotic-free, IP-protected, and ready to de-risk early investment.',
+  video: { id: 'QaeD0D8Ux5I', title: 'OcuPaws – Pharma & Vets' },
+  challenges: {
+    heading: 'What’s missing in the current market',
+    intro:   'Limited innovation in the veterinary ophthalmology space. Despite growing demand for safer, simpler treatment options:',
+    points: [
+      { icon: 'Copy',          title: 'Few differentiated products', body: 'Most available options are off-patent or generic, offering limited clinical or commercial distinction.' },
+      { icon: 'TrendingDown',  title: 'Stagnant R&D pipeline',       body: 'Antibiotic innovation in animal health has slowed, leaving few new tools to address AMR challenges.' },
+      { icon: 'Unlock',        title: 'Weak IP protection',          body: 'Lack of strong, defensible IP limits exclusivity and long-term commercial value.' },
+      { icon: 'AlertTriangle', title: 'High development risk',       body: 'Bringing new compounds to market is costly and time-intensive, with limited early-stage validation in this space.' },
+    ],
+  },
+  solutions: {
+    heading: 'A differentiated, de-risked asset for veterinary ophthalmology',
+    intro:   'OcuPaws is being developed as a novel, dual-action, non-antibiotic treatment for animal eye infections – with built-in clinical, commercial, and strategic advantages:',
+    // Ordered to answer the market gap at the same position
+    points: [
+      { icon: 'Target',       title: 'Novel mechanism of action', body: 'Targets the host to prevent bacterial adhesion and promote healing – without relying on antibiotic killing.' },
+      { icon: 'Shuffle',      title: 'Commercial flexibility',    body: 'Suitable for use in pets or livestock, alone or alongside antibiotics – with clear relevance to AMR strategy and market demand.' },
+      { icon: 'ShieldCheck',  title: 'Strong IP position',        body: 'Protected by composition-of-matter and method-of-use claims, offering potential for exclusivity in a low-competition space.' },
+      { icon: 'FlaskConical', title: 'Early validation complete', body: 'Lead compound identified with TRL 4 for ophthalmic use – reducing technical risk at the licensing stage.', badge: 'TRL 4' },
+    ],
+  },
+  paired: true,
   cta: {
-    heading: 'Explore partnership opportunities',
-    body:    "If you're interested in discussing licensing, co-development, or distribution for OcuPaws, we'd welcome a confidential conversation.",
-    label:   'Get in touch',
-    href:    '#contact',
+    heading:    'Join our research network',
+    subheading: 'If this sounds relevant — we want to hear from you.',
+    body:       researchBody,
+    survey:     researchSurvey,
+    contact:    { label: 'Get in touch', href: '#contact' },
   },
 }
 
-export const team = {
-  eyebrow: 'About',
-  heading: 'Mission-driven from the start.',
-  mission:
-    'OcuPaws was founded on the belief that animals deserve better eye care options—and that addressing antibiotic resistance in veterinary medicine is both a clinical and commercial imperative.',
-  story:
-    '[PLACEHOLDER] OcuPaws was founded in [YEAR] by [founders] following [founding story / key insight / research origin]. The company is based in [location] and is developing its lead product through [development pathway].',
-  members: [
-    {
-      name:  '[PLACEHOLDER] Dr. Jane Smith',
-      role:  'Chief Executive Officer',
-      bio:   '[PLACEHOLDER] Background in veterinary ophthalmology and biotech commercialisation. Previously at [company]. [Degree] from [institution].',
-      image: null,
-    },
-    {
-      name:  '[PLACEHOLDER] Dr. John Doe',
-      role:  'Chief Scientific Officer',
-      bio:   '[PLACEHOLDER] 15+ years in veterinary pharmaceutical development. Led formulation programs at [company]. [PhD] from [institution].',
-      image: null,
-    },
-    {
-      name:  '[PLACEHOLDER] Sarah Johnson',
-      role:  'VP, Business Development',
-      bio:   '[PLACEHOLDER] Extensive experience in animal-health licensing and strategic partnerships. Previously at [company].',
-      image: null,
-    },
-    {
-      name:  '[PLACEHOLDER] Prof. Michael Chen',
-      role:  'Scientific Advisor',
-      bio:   '[PLACEHOLDER] Professor of Veterinary Ophthalmology at [institution]. Author of [X] peer-reviewed publications on corneal disease in animals.',
-      image: null,
-    },
+// Source: ocupaws.com/about-us/
+export const about = {
+  eyebrow: 'Who we are',
+  heading: 'About us',
+  logosHeading: 'Supported by',
+  // height: rendered logo height in px — tuned so the marks look balanced side by side
+  logos: [
+    { src: sheffieldLogo, alt: 'University of Sheffield',                                   height: 48 },
+    { src: bbsrcLogo,     alt: 'UKRI Biotechnology and Biological Sciences Research Council', height: 40 },
+    { src: icureLogo,     alt: 'UKRI Innovate UK and ICURe Explore',                        height: 44 },
   ],
-  advisors: '[PLACEHOLDER] Scientific advisory board bios will be listed here.',
+  paragraphs: [
+    'OcuPaws is a research group from the University of Sheffield, currently taking part in the BBSRC ICURe Explore programme to evaluate the commercial potential of a novel veterinary eye treatment.',
+    'Our mission is to develop a simpler, safer, and more effective way to treat eye infections and injuries in animals. The OcuPaws solution is a dual-action, non-antibiotic eye drop that supports healing and prevents bacterial adhesion, without irritation or the need for frequent applications.',
+    'We’re engaging with vets, pet owners, livestock professionals, and the pharmaceutical industry to ensure our solution meets real-world needs. This work is part of our commitment to advancing animal health through practical, science-led innovation.',
+  ],
+  membersHeading: 'The people behind OcuPaws',
+  // linkedin: add each profile URL when available — cards without one aren't clickable
+  members: [
+    { name: 'Dr. Barbara Ciani',    role: 'Principal Scientific Advisor', image: barbara,  linkedin: null as string | null },
+    { name: 'Dr. Mihriban Tuna',    role: 'Business Advisor',             image: mihriban, linkedin: null as string | null },
+    { name: 'Dr. Joe Gaunt',        role: 'Technology Transfer Officer',  image: null,     linkedin: null as string | null },
+    { name: 'Prof. Pete Monk',      role: 'Principal Scientific Advisor', image: pete,     linkedin: null as string | null },
+    { name: 'Anton Packiyanathar',  role: 'Entrepreneurial Lead',         image: anton,    linkedin: null as string | null },
+  ],
 }
 
 export const news = {

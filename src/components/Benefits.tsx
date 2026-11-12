@@ -1,6 +1,7 @@
 import { TrendingUp, ShieldCheck, Ban, Layers } from 'lucide-react'
 import { benefits } from '../content/config'
 import { useScrollRevealGroup } from '../hooks/useScrollReveal'
+import CountUp from './ui/CountUp'
 
 const iconMap = { TrendingUp, ShieldCheck, Ban, Layers }
 
@@ -8,7 +9,7 @@ export default function Benefits() {
   const containerRef = useScrollRevealGroup<HTMLDivElement>()
 
   return (
-    <section id="benefits" className="section-pad bg-warm-50" aria-labelledby="benefits-heading">
+    <section id="benefits" className="section-pad bg-mist" aria-labelledby="benefits-heading">
       <div className="section-container" ref={containerRef}>
         <div className="max-w-3xl mx-auto text-center mb-16">
           <p className="reveal eyebrow mb-4">{benefits.eyebrow}</p>
@@ -21,15 +22,14 @@ export default function Benefits() {
             return (
               <div
                 key={i}
-                className="reveal card-base text-center flex flex-col items-center"
-                style={{ transitionDelay: `${i * 110}ms` }}
+                className="reveal reveal-zoom card-base text-center flex flex-col items-center"
               >
-                <div className="w-12 h-12 rounded-2xl bg-primary-600 flex items-center justify-center mb-4">
+                <div className="reveal-pop w-12 h-12 rounded-2xl bg-primary-600 flex items-center justify-center mb-4">
                   <IconComponent size={22} className="text-white" aria-hidden="true" />
                 </div>
 
                 <p className="text-4xl font-extrabold text-primary-700 tracking-tight mb-1">
-                  {metric.value}
+                  <CountUp value={metric.value} />
                 </p>
                 <p className="font-semibold text-primary-900 mb-3 text-sm uppercase tracking-wide">
                   {metric.label}

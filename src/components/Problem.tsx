@@ -10,7 +10,7 @@ export default function Problem() {
   const containerRef = useScrollRevealGroup<HTMLDivElement>()
 
   return (
-    <section id="problem" className="section-pad bg-warm-50" aria-labelledby="problem-heading">
+    <section id="problem" className="section-pad bg-mist" aria-labelledby="problem-heading">
       <div className="section-container" ref={containerRef}>
         <div className="max-w-3xl mx-auto text-center mb-16">
           <p className="reveal eyebrow mb-4">{problem.eyebrow}</p>
@@ -24,11 +24,10 @@ export default function Problem() {
             return (
               <div
                 key={i}
-                className="reveal card-base"
-                style={{ transitionDelay: `${i * 120}ms` }}
+                className="reveal reveal-zoom card-base"
               >
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center flex-shrink-0">
+                  <div className="reveal-pop w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center flex-shrink-0">
                     <IconComponent size={18} className="text-primary-600" aria-hidden="true" />
                   </div>
                   <span className={`badge mt-0.5 ${tagColors[i]}`}>{card.tag}</span>

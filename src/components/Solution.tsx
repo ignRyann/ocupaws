@@ -25,9 +25,8 @@ export default function Solution() {
               <div
                 key={i}
                 className="reveal flex flex-col p-6 rounded-2xl bg-gradient-to-b from-primary-50 to-white border border-primary-100"
-                style={{ transitionDelay: `${i * 100}ms` }}
               >
-                <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center mb-4">
+                <div className="reveal-pop w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center mb-4">
                   <IconComponent size={18} className="text-white" aria-hidden="true" />
                 </div>
                 <h3 className="font-bold text-base text-primary-900 mb-2">{pillar.title}</h3>
@@ -43,13 +42,13 @@ export default function Solution() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {solution.mechanism.steps.map((step, i) => (
-              <div key={i} className="flex flex-col items-start">
+              <div key={i} className="reveal flex flex-col items-start">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-full bg-aqua-500 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                  <div className="reveal-pop w-8 h-8 rounded-full bg-aqua-500 flex items-center justify-center text-sm font-bold flex-shrink-0">
                     {i + 1}
                   </div>
                   <div
-                    className={`flex-1 h-px bg-aqua-500/30 ${i === solution.mechanism.steps.length - 1 ? 'opacity-0' : ''}`}
+                    className={`flex-1 h-px bg-aqua-500/60 ${i === solution.mechanism.steps.length - 1 ? 'opacity-0' : 'reveal-line'}`}
                     aria-hidden="true"
                   />
                 </div>

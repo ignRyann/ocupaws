@@ -1,14 +1,13 @@
 import Header     from './components/Header'
 import Hero       from './components/Hero'
 import AudienceRouter from './components/AudienceRouter'
+import ParticleField from './components/ParticleField'
 import Problem    from './components/Problem'
 import Solution   from './components/Solution'
 import Benefits   from './components/Benefits'
 import Science    from './components/Science'
-import Evidence   from './components/Evidence'
 import AudienceSections from './components/AudienceSections'
-import Team       from './components/Team'
-import LinkedIn   from './components/LinkedIn'
+import About      from './components/About'
 import Contact    from './components/Contact'
 import Footer     from './components/Footer'
 
@@ -25,17 +24,19 @@ export default function App() {
       <Header />
 
       <main id="main-content">
-        <Hero />
-        <AudienceRouter />
+        {/* Hero and audience picker share one black backdrop with a continuous particle layer */}
+        <div className="relative bg-black">
+          <ParticleField />
+          <Hero />
+          <AudienceRouter />
+        </div>
         <Problem />
         <Solution />
         <Benefits />
-        <Team />
         <AudienceSections />
         <Science />
-        <Evidence />
-        <LinkedIn />
         <Contact />
+        <About />
       </main>
 
       <Footer />

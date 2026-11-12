@@ -17,7 +17,7 @@ export default function News() {
   const containerRef = useScrollRevealGroup<HTMLDivElement>()
 
   return (
-    <section id="news" className="section-pad bg-warm-50" aria-labelledby="news-heading">
+    <section id="news" className="section-pad bg-mist" aria-labelledby="news-heading">
       <div className="section-container" ref={containerRef}>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div>
@@ -40,11 +40,10 @@ export default function News() {
               key={i}
               href={article.href}
               className="reveal group card-base flex flex-col"
-              style={{ transitionDelay: `${i * 110}ms` }}
             >
               {/* Category + date */}
               <div className="flex items-center gap-2 mb-4">
-                <span className={`badge ${categoryColor[article.category] ?? 'bg-warm-100 text-warm-700'}`}>
+                <span className={`badge ${categoryColor[article.category] ?? 'bg-slate-100 text-slate-700'}`}>
                   {article.category}
                 </span>
                 <time

@@ -16,17 +16,17 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center bg-black overflow-hidden"
+      className="relative min-h-svh flex items-end lg:items-center bg-black overflow-hidden"
       aria-label="Hero"
     >
-      {/* Eye-scan video — anchored right, fading into black behind the copy */}
+      {/* Eye-scan video — across the top on small screens, anchored right from lg up */}
       <div
         className="absolute inset-0"
         style={{ opacity: visible ? 1 : 0, transition: 'opacity 1.2s ease-out 0.3s' }}
         aria-hidden="true"
       >
         <video
-          className="absolute inset-y-0 right-0 h-full w-full lg:w-[65%] object-cover"
+          className="absolute top-0 right-0 w-full h-[55svh] md:h-[60svh] lg:h-full lg:w-[65%] object-cover"
           autoPlay
           muted
           loop
@@ -35,10 +35,14 @@ export default function Hero() {
           <source src={eyeScanVideo} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/30" />
-        <div className="absolute inset-0 bg-black/60 lg:bg-transparent lg:bg-gradient-to-r lg:from-black lg:from-35% lg:via-black/70 lg:via-50% lg:to-transparent lg:to-75%" />
+        {/* Fade into black: downwards on small screens, leftwards from lg up */}
+        <div className="absolute inset-x-0 top-0 h-[55svh] md:h-[60svh] bg-gradient-to-b from-transparent from-40% to-black lg:hidden" />
+        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-black from-35% via-black/70 via-50% to-transparent to-75%" />
+        {/* Dissolve the bottom edge into the black of the next section */}
+        <div className="absolute inset-x-0 bottom-0 h-48 hidden lg:block bg-gradient-to-t from-black to-transparent" />
       </div>
 
-      <div className="section-container relative z-10 py-32 md:py-40 w-full">
+      <div className="section-container relative z-10 pt-[42svh] pb-16 md:pt-[48svh] md:pb-24 lg:py-40 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Copy */}
           <div
@@ -50,10 +54,10 @@ export default function Hero() {
             }}
           >
             {/* Eyebrow */}
-            <p className="eyebrow text-aqua-300 mb-5">{hero.eyebrow}</p>
+            <p className="eyebrow text-aqua-300 mb-4 md:mb-5">{hero.eyebrow}</p>
 
             {/* Headline */}
-            <h1 className="text-5xl md:text-6xl xl:text-7xl font-extrabold text-white leading-[1.04] tracking-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold text-white leading-[1.04] tracking-tight mb-5 md:mb-6">
               {lines.map((line, i) => (
                 <span
                   key={i}
@@ -71,7 +75,7 @@ export default function Hero() {
 
             {/* Subheading */}
             <p
-              className="text-lg md:text-xl text-white/70 leading-relaxed mb-10 max-w-xl"
+              className="text-base sm:text-lg md:text-xl text-white/70 leading-relaxed mb-8 md:mb-10 max-w-xl"
               style={{
                 opacity:   visible ? 1 : 0,
                 transition: 'opacity 0.7s ease-out 0.5s',
@@ -82,7 +86,7 @@ export default function Hero() {
 
             {/* CTAs */}
             <div
-              className="flex flex-wrap gap-4 mb-12"
+              className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mb-8 md:mb-12"
               style={{
                 opacity:   visible ? 1 : 0,
                 transition: 'opacity 0.7s ease-out 0.65s',
@@ -98,8 +102,8 @@ export default function Hero() {
                   }}
                   className={
                     cta.variant === 'primary'
-                      ? 'inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-aqua-500 text-white font-semibold text-sm hover:bg-aqua-400 transition-all duration-200 shadow-glow'
-                      : 'inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 text-white font-semibold text-sm hover:bg-white/20 border border-white/20 transition-all duration-200'
+                      ? 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-aqua-500 text-white font-semibold text-sm hover:bg-aqua-400 transition-all duration-200 shadow-glow'
+                      : 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 text-white font-semibold text-sm hover:bg-white/20 border border-white/20 transition-all duration-200'
                   }
                 >
                   {cta.label}
@@ -110,7 +114,7 @@ export default function Hero() {
 
             {/* Trust badges */}
             <div
-              className="flex flex-wrap gap-3"
+              className="flex flex-wrap gap-x-4 gap-y-2"
               style={{
                 opacity:   visible ? 1 : 0,
                 transition: 'opacity 0.7s ease-out 0.8s',
@@ -133,7 +137,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2"
         style={{
           opacity:   visible ? 0.5 : 0,
           transition: 'opacity 1s ease-out 1.2s',
