@@ -1,12 +1,12 @@
 import { Linkedin, Twitter, Mail } from 'lucide-react'
 import { footer, siteConfig, nav } from '../content/config'
+import { scrollToTarget } from '../lib/smoothScroll'
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   const handleNav = (href: string) => {
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    scrollToTarget(href)
   }
 
   return (

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Menu, X } from 'lucide-react'
 import { nav, siteConfig } from '../content/config'
 import type { AudienceTab } from './AudienceSections'
+import { scrollToTarget } from '../lib/smoothScroll'
 
 const AUDIENCE_TAB_MAP: Record<string, AudienceTab> = {
   '#for-vets':   'vets',
@@ -56,9 +57,9 @@ export default function Header() {
     const audienceTab = AUDIENCE_TAB_MAP[href]
     if (audienceTab) {
       window.dispatchEvent(new CustomEvent('ocupaws:audience', { detail: audienceTab }))
-      document.querySelector('#audience-sections')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      scrollToTarget('#audience-sections')
     } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      scrollToTarget(href)
     }
   }
 
@@ -76,7 +77,7 @@ export default function Header() {
               href="#"
               className="flex items-center gap-2.5 group"
               aria-label={`${siteConfig.name} home`}
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+              onClick={(e) => { e.preventDefault(); scrollToTarget(0) }}
             >
               <svg
                 width="36" height="36" viewBox="0 0 36 36" fill="none"

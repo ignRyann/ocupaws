@@ -58,7 +58,8 @@ function drawOrb(ctx: CanvasRenderingContext2D, o: OrbDef, t: number, W: number,
       + 0.014 * Math.sin(11 * a + t * o.wobble * 0.61)
     )
     const x = cx + w * Math.cos(a), y = cy + w * Math.sin(a)
-    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)
+    if (i === 0) ctx.moveTo(x, y)
+    else ctx.lineTo(x, y)
   }
   ctx.closePath()
   ctx.clip()

@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, CheckCircle } from 'lucide-react'
 import { hero } from '../content/config'
 import eyeScanVideo from '../resources/eye-scan.mov'
+import { scrollToTarget } from '../lib/smoothScroll'
 
 export default function Hero() {
   const [visible, setVisible] = useState(false)
@@ -13,8 +15,18 @@ export default function Hero() {
 
   const lines = hero.headline.split('\n')
 
+  // Scroll-linked exit: the eye pushes in and dims while the copy lifts away
+  const sectionRef = useRef<HTMLElement>(null)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const videoScale   = useTransform(scrollYProgress, [0, 1], [1, 1.18])
+  const videoOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25])
+  const copyY        = useTransform(scrollYProgress, [0, 1], [0, -120])
+  const copyOpacity  = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="relative min-h-svh flex items-end lg:items-center bg-black overflow-hidden"
       aria-label="Hero"
@@ -25,15 +37,16 @@ export default function Hero() {
         style={{ opacity: visible ? 1 : 0, transition: 'opacity 1.2s ease-out 0.3s' }}
         aria-hidden="true"
       >
-        <video
+        <motion.video
           className="absolute top-0 right-0 w-full h-[55svh] md:h-[60svh] lg:h-full lg:w-[65%] object-cover"
+          style={reduceMotion ? undefined : { scale: videoScale, opacity: videoOpacity }}
           autoPlay
           muted
           loop
           playsInline
         >
           <source src={eyeScanVideo} type="video/mp4" />
-        </video>
+        </motion.video>
         <div className="absolute inset-0 bg-black/30" />
         {/* Fade into black: downwards on small screens, leftwards from lg up */}
         <div className="absolute inset-x-0 top-0 h-[55svh] md:h-[60svh] bg-gradient-to-b from-transparent from-40% to-black lg:hidden" />
@@ -42,7 +55,10 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-48 hidden lg:block bg-gradient-to-t from-black to-transparent" />
       </div>
 
-      <div className="section-container relative z-10 pt-[42svh] pb-16 md:pt-[48svh] md:pb-24 lg:py-40 w-full">
+      <motion.div
+        className="section-container relative z-10 pt-[42svh] pb-16 md:pt-[48svh] md:pb-24 lg:py-40 w-full"
+        style={reduceMotion ? undefined : { y: copyY, opacity: copyOpacity }}
+      >
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Copy */}
           <div
@@ -98,7 +114,7 @@ export default function Hero() {
                   href={cta.href}
                   onClick={(e) => {
                     e.preventDefault()
-                    document.querySelector(cta.href)?.scrollIntoView({ behavior: 'smooth' })
+                    scrollToTarget(cta.href)
                   }}
                   className={
                     cta.variant === 'primary'
@@ -133,7 +149,7 @@ export default function Hero() {
           </div>
 
         </div>
-      </div>
+      </motion.div>
 
       {/* Scroll indicator */}
       <div

@@ -8,6 +8,7 @@ import {
 import { forVets, forOwners, forPharma, type AudienceContent } from '../content/config'
 import { useScrollRevealGroup } from '../hooks/useScrollReveal'
 import YouTubeEmbed from './ui/YouTubeEmbed'
+import { scrollToTarget } from '../lib/smoothScroll'
 
 export type AudienceTab = 'vets' | 'owners' | 'pharma'
 
@@ -153,7 +154,7 @@ function AudiencePanel({ content }: { content: AudienceContent }) {
           </a>
           <a
             href={cta.contact.href}
-            onClick={(e) => { e.preventDefault(); document.querySelector(cta.contact.href)?.scrollIntoView({ behavior: 'smooth' }) }}
+            onClick={(e) => { e.preventDefault(); scrollToTarget(cta.contact.href) }}
             className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 text-white font-semibold text-sm border border-white/30 hover:bg-white/20 transition-colors"
           >
             {cta.contact.label}

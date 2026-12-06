@@ -2,6 +2,7 @@ import { Stethoscope, Heart, Briefcase, ArrowRight } from 'lucide-react'
 import { audienceRouter } from '../content/config'
 import { useScrollRevealGroup } from '../hooks/useScrollReveal'
 import type { AudienceTab } from './AudienceSections'
+import { scrollToTarget } from '../lib/smoothScroll'
 
 const AUDIENCE_TAB_MAP: Record<string, AudienceTab> = {
   '#for-vets':   'vets',
@@ -59,9 +60,9 @@ export default function AudienceRouter() {
                   const tab = AUDIENCE_TAB_MAP[card.href]
                   if (tab) {
                     window.dispatchEvent(new CustomEvent('ocupaws:audience', { detail: tab }))
-                    document.querySelector('#audience-sections')?.scrollIntoView({ behavior: 'smooth' })
+                    scrollToTarget('#audience-sections')
                   } else {
-                    document.querySelector(card.href)?.scrollIntoView({ behavior: 'smooth' })
+                    scrollToTarget(card.href)
                   }
                 }}
                 className={`reveal group flex flex-col p-8 rounded-2xl border bg-white/[0.04] backdrop-blur-md

@@ -29,3 +29,16 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent:       vi.fn(),
   })),
 })
+
+// ...or ResizeObserver, which Lenis and Motion's useScroll rely on
+class MockResizeObserver {
+  observe()    {}
+  unobserve()  {}
+  disconnect() {}
+}
+
+Object.defineProperty(window, 'ResizeObserver', {
+  writable: true,
+  configurable: true,
+  value: MockResizeObserver,
+})
