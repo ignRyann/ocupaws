@@ -27,7 +27,7 @@ export default function App() {
 
       <Header />
 
-      <main id="main-content">
+      <main id="main-content" className="overflow-hidden">
         {/* Hero and audience picker share one black backdrop with a continuous particle layer */}
         <div className="relative bg-black">
           <ParticleField />

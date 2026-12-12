@@ -18,6 +18,14 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Prevent sideways scrolling from off-canvas elements (slide-in reveals,
+     decorative blobs, the 3D canvas). `clip` rather than `hidden` so it
+     doesn't create a scroll container and break position: sticky. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-white text-primary-900 font-sans;
   }

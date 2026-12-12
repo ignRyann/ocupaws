@@ -164,7 +164,7 @@ export default function Header() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-50 overflow-hidden lg:hidden transition-all duration-300 ${
           mobileOpen ? 'visible' : 'invisible'
         }`}
         aria-modal="true"
