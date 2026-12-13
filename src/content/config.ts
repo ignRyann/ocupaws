@@ -20,7 +20,7 @@ export const siteConfig = {
   url: 'https://ocupaws.com', // [PLACEHOLDER] update with live domain
   email: 'info@ocupaws.com',   // [PLACEHOLDER]
   phone: '+1 (555) 000-0000',  // [PLACEHOLDER]
-  address: 'City, Country',    // [PLACEHOLDER]
+  address: '',                 // [PLACEHOLDER] e.g. 'Sheffield, UK': hidden on the site while empty
   social: {
     linkedin: 'https://linkedin.com/company/ocupaws', // [PLACEHOLDER]
     twitter:  'https://twitter.com/ocupaws',          // [PLACEHOLDER]
@@ -86,7 +86,6 @@ export const audienceRouter = {
 }
 
 export const problem = {
-  eyebrow:  'The challenge',
   heading:  'Eye injuries and infections need better options.',
   subtext:
     'Corneal conditions are among the most common—and painful—problems affecting animals, yet current treatments fall short in important ways.',
@@ -95,25 +94,21 @@ export const problem = {
       icon:    'AlertCircle',
       title:   'Common and serious',
       body:    'Corneal ulcers and injuries affect millions of pets and livestock each year. Left untreated or under-treated, they can lead to permanent vision loss.',
-      tag:     'Prevalence',
     },
     {
       icon:    'Pill',
       title:   'Overreliance on antibiotics',
       body:    'Standard treatment often relies on broad-spectrum antibiotics, contributing to antimicrobial resistance and leaving the underlying healing process unsupported.',
-      tag:     'Treatment gap',
     },
     {
       icon:    'Clock',
       title:   'Slow healing, poor outcomes',
       body:    'Many animals experience prolonged healing times, repeat infections, and significant discomfort during recovery, creating burden for owners and vets alike.',
-      tag:     'Outcomes',
     },
   ],
 }
 
 export const solution = {
-  eyebrow:  'Our approach',
   heading:  'A dual-action, non-antibiotic approach.',
   subtext:
     "OcuPaws combines two complementary actions in a single formulation: accelerating the body's natural healing response while providing targeted infection protection—without antibiotics.",
@@ -150,108 +145,92 @@ export const solution = {
   },
 }
 
+// Only claims already made elsewhere on the site. Swap in measured results
+// (e.g. healing time vs. control) once validated data can be published.
 export const benefits = {
-  eyebrow: 'Why OcuPaws',
-  heading: 'Measurable difference. Meaningful outcomes.',
+  heading: 'Where OcuPaws stands today.',
   metrics: [
     {
-      value:    '[X]×',          // [PLACEHOLDER] replace with validated figure
-      label:    'Faster healing',
-      detail:   'Compared to untreated controls in preclinical studies. [PLACEHOLDER — confirm with clinical data]',
-      icon:     'TrendingUp',
+      value:  '0',
+      label:  'Conventional antibiotics',
+      detail: 'It works on the host to stop bacteria adhering, rather than killing them, supporting responsible antimicrobial use.',
     },
     {
-      value:    '[X]%',          // [PLACEHOLDER]
-      label:    'Infection protection',
-      detail:   'Reduction in pathogen load in in vitro models. [PLACEHOLDER — confirm with clinical data]',
-      icon:     'ShieldCheck',
+      value:  '2-in-1',
+      label:  'Heals and protects',
+      detail: 'One drop supports corneal healing and helps prevent infection taking hold.',
     },
     {
-      value:    '0',
-      label:    'Traditional antibiotics',
-      detail:   'OcuPaws works without conventional antibiotics, supporting responsible antimicrobial stewardship.',
-      icon:     'Ban',
+      value:  'TRL 4',
+      label:  'Validated in the lab',
+      detail: 'A lead compound has been identified and validated for ophthalmic use.',
     },
     {
-      value:    '2-in-1',
-      label:    'Dual action',
-      detail:   'A single formulation that both supports healing and provides infection protection.',
-      icon:     'Layers',
+      value:  'None',
+      label:  'Washout period',
+      detail: 'Designed to be safe for food-producing animals, so livestock return to productivity sooner.',
     },
   ],
 }
 
+// Built from what OcuPaws has already published. Add a "Safety & tolerability"
+// tab once study data can be shared.
 export const science = {
-  eyebrow: 'The science',
   heading: 'Built on science. Designed for animals.',
   subtext:
-    'OcuPaws is based on a differentiated mechanism designed specifically for the unique biology of animal corneal tissue.',
+    'OcuPaws comes out of research at the University of Sheffield into how the cornea heals and how bacteria take hold on it.',
   tabs: [
     {
       id:      'mechanism',
-      label:   'Mechanism of action',
+      label:   'How it works',
       content: [
         {
-          heading: 'Dual-action platform',
-          body:    '[PLACEHOLDER] Detailed description of the mechanism of action, including the molecular pathways involved in both the healing-support and antimicrobial components. Replace with validated scientific description following regulatory review.',
+          heading: 'Two actions in one drop',
+          body:    'The formulation promotes corneal healing and prevents bacteria from adhering to the eye’s surface, so infection is less able to take hold while the tissue repairs.',
         },
         {
-          heading: 'Healing support pathway',
-          body:    '[PLACEHOLDER] Explanation of how the formulation interacts with corneal epithelial cells to promote regeneration, including any growth factor modulation, cell migration support, or barrier restoration mechanisms.',
+          heading: 'Host-targeted',
+          body:    'Rather than attacking bacteria directly, OcuPaws acts on the animal’s own tissue to block bacterial adhesion. It does not rely on killing bacteria to work.',
         },
         {
-          heading: 'Antimicrobial mechanism',
-          body:    '[PLACEHOLDER] Description of the non-antibiotic antimicrobial mechanism, the spectrum of activity, and the basis for reduced resistance risk.',
+          heading: 'Lower resistance risk',
+          body:    'Because it isn’t an antibiotic, OcuPaws avoids adding to antimicrobial resistance and fits the push to reduce antibiotic use in animals.',
         },
       ],
     },
     {
-      id:      'safety',
-      label:   'Safety & tolerability',
+      id:      'practice',
+      label:   'In practice',
       content: [
         {
-          heading: 'Safety profile',
-          body:    '[PLACEHOLDER] Summary of safety and tolerability data from preclinical studies. Include species studied, dose ranges evaluated, and key safety observations.',
+          heading: 'Gentle on the eye',
+          body:    'A non-irritating formula, so animals are less likely to resist treatment and owners find it easier to keep going.',
         },
         {
-          heading: 'Ocular tolerability',
-          body:    '[PLACEHOLDER] Data on local ocular tolerability, including irritation scoring, intraocular pressure effects, and any systemic absorption findings.',
+          heading: 'Fewer applications',
+          body:    'Designed to need fewer doses than standard drops, cutting handling, stress and missed treatments.',
+        },
+        {
+          heading: 'Alone or alongside antibiotics',
+          body:    'It can be used on its own or safely alongside antibiotics, in pets and livestock, with no washout period for food-producing animals.',
         },
       ],
     },
     {
-      id:      'evidence',
-      label:   'Evidence & development',
+      id:      'development',
+      label:   'Development',
       content: [
         {
-          heading: 'Development stage',
-          body:    '[PLACEHOLDER] Current stage of development (e.g., preclinical, Phase I, IND filing). Include regulatory pathway and target approval timeline.',
+          heading: 'Technology readiness',
+          body:    'A lead compound has been identified and validated in the lab for ophthalmic use (TRL 4), reducing technical risk ahead of licensing.',
         },
         {
-          heading: 'Key studies completed',
-          body:    '[PLACEHOLDER] Summary of preclinical and early clinical studies, key findings, and publications. Include study design, species, endpoints, and outcomes.',
+          heading: 'Intellectual property',
+          body:    'Protected by composition-of-matter and method-of-use claims, with potential for exclusivity in a low-competition space.',
         },
         {
-          heading: 'Regulatory status',
-          body:    '[PLACEHOLDER] Current regulatory status across target markets (USDA, EMA CVMP, VMD, etc.). Include any breakthrough or fast-track designations received.',
-        },
-      ],
-    },
-    {
-      id:      'applications',
-      label:   'Veterinary applications',
-      content: [
-        {
-          heading: 'Target species',
-          body:    '[PLACEHOLDER] Species and indications being pursued, including companion animals (dogs, cats), equine, and livestock (cattle, sheep, goats).',
-        },
-        {
-          heading: 'Indicated conditions',
-          body:    '[PLACEHOLDER] Specific corneal conditions for which OcuPaws is being developed: corneal ulcers, traumatic injury, infectious keratitis, etc.',
-        },
-        {
-          heading: 'Dosing and administration',
-          body:    '[PLACEHOLDER] Proposed dosing regimen, frequency of administration, and practical guidance for veterinary professionals.',
+          heading: 'Where we are now',
+          body:    'The team is taking part in the BBSRC ICURe Explore programme to test the commercial potential. OcuPaws is not yet approved for clinical use in any market.',
         },
       ],
     },
@@ -468,7 +447,7 @@ export const contact = {
     name:         { label: 'Full name',              required: true },
     email:        { label: 'Email address',          required: true },
     organisation: { label: 'Organisation (optional)', required: false },
-    audience:     { label: 'I am a...',              required: true },
+    audience:     { label: 'I am a…',              required: true },
     message:      { label: 'Message',                required: true },
     consent:      { label: 'I consent to OcuPaws contacting me about this enquiry and related updates. View our [Privacy Policy].', required: true },
   },

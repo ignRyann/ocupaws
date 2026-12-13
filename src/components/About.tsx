@@ -33,12 +33,12 @@ function MemberCard({ member }: { member: Member }) {
       </div>
 
       {/* Name, role, LinkedIn */}
-      <div className="relative flex flex-col flex-1 px-5 pt-5 pb-6 text-primary-900 transition-colors duration-[250ms] group-hover:text-white">
-        <p className="text-xl font-light leading-tight">{member.name}</p>
-        <p className="mt-1.5 text-xs font-medium uppercase tracking-[0.15em] text-aqua-600 transition-colors duration-[250ms] group-hover:text-aqua-300">
+      <div className="relative flex flex-col flex-1 px-4 pt-4 pb-5 text-primary-900 transition-colors duration-[250ms] group-hover:text-white">
+        <p className="text-lg font-semibold leading-tight">{member.name}</p>
+        <p className="mt-1 text-sm text-aqua-700 transition-colors duration-[250ms] group-hover:text-aqua-300">
           {member.role}
         </p>
-        <div className="mt-auto pt-8">
+        <div className="mt-auto pt-5">
           <LinkedInLogo className={`w-[18px] h-[18px] ${member.linkedin ? '' : 'opacity-30'}`} />
         </div>
       </div>
@@ -64,59 +64,54 @@ export default function About() {
   const containerRef = useScrollRevealGroup<HTMLDivElement>()
 
   return (
-    <section id="about" className="section-pad bg-mist" aria-labelledby="about-heading">
+    <section id="about" className="section-pad bg-white" aria-labelledby="about-heading">
       <div className="section-container" ref={containerRef}>
-        {/* Team grid */}
-        <h2 className="reveal font-light text-3xl md:text-4xl text-primary-900 mb-10">
-          {about.membersHeading}
-        </h2>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {about.members.map((member) => (
-            <div key={member.name} className="reveal reveal-zoom">
-              <MemberCard member={member} />
-            </div>
-          ))}
-        </div>
-
         {/* About us */}
-        <div className="grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-16 mt-20">
-          <div className="reveal reveal-left">
-            <p className="eyebrow mb-4">{about.eyebrow}</p>
-            <h2 id="about-heading" className="section-heading">{about.heading}</h2>
-          </div>
+        <div className="section-grid">
+          <h2 id="about-heading" className="reveal section-heading">{about.heading}</h2>
           <div className="space-y-5">
             {about.paragraphs.map((p, i) => (
               <p
                 key={i}
-                className={`reveal reveal-right leading-relaxed ${
-                  i === 0 ? 'text-lg md:text-xl text-primary-900' : 'text-primary-700/70'
+                className={`reveal leading-relaxed max-w-[62ch] ${
+                  i === 0 ? 'text-xl md:text-2xl font-heading text-primary-900' : 'text-primary-700/75'
                 }`}
               >
                 {p}
               </p>
             ))}
+
+            {/* Partner logos */}
+            <div className="reveal pt-8">
+              <p className="text-sm text-primary-700/60 mb-5">{about.logosHeading}</p>
+              <ul className="flex flex-wrap items-center gap-x-10 gap-y-6">
+                {about.logos.map((logo) => (
+                  <li key={logo.alt}>
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      style={{ height: logo.height }}
+                      className="w-auto max-w-[80vw] object-contain"
+                      loading="lazy"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Partner logos */}
-        <div className="reveal mt-16 rounded-3xl bg-white border border-slate-200 px-6 py-8 md:px-10">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.15em] text-slate-400 mb-6">
-            {about.logosHeading}
-          </p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-            {about.logos.map((logo) => (
-              <li key={logo.alt}>
-                <img
-                  src={logo.src}
-                  alt={logo.alt}
-                  style={{ height: logo.height }}
-                  className="w-auto max-w-[80vw] object-contain"
-                  loading="lazy"
-                />
-              </li>
-            ))}
-          </ul>
+        {/* Team grid */}
+        <h3 className="reveal font-heading text-3xl md:text-4xl text-primary-900 mt-24 md:mt-28 mb-10">
+          {about.membersHeading}
+        </h3>
+
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-8 lg:gap-x-6">
+          {about.members.map((member) => (
+            <div key={member.name} className="reveal">
+              <MemberCard member={member} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

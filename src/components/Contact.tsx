@@ -53,7 +53,7 @@ export default function Contact() {
 
   if (submitted) {
     return (
-      <section id="contact" className="section-pad bg-white" aria-labelledby="contact-heading">
+      <section id="contact" className="section-pad bg-mist" aria-labelledby="contact-heading">
         <div className="section-container flex flex-col items-center justify-center min-h-[40vh] text-center">
           <div className="w-16 h-16 rounded-full bg-accent-100 flex items-center justify-center mb-5">
             <CheckCircle size={32} className="text-accent-600" aria-hidden="true" />
@@ -74,50 +74,30 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section-pad bg-white" aria-labelledby="contact-heading">
+    <section id="contact" className="section-pad bg-mist" aria-labelledby="contact-heading">
       <div className="section-container" ref={containerRef}>
         {/* Intro */}
-        <div className="max-w-2xl mx-auto text-center mb-14">
-          <p className="reveal eyebrow mb-4">{contact.eyebrow}</p>
-          <h2 id="contact-heading" className="reveal section-heading mb-5">{contact.heading}</h2>
-          <p className="reveal section-subheading">{contact.subtext}</p>
+        <div className="section-grid mb-14">
+          <h2 id="contact-heading" className="reveal section-heading">{contact.heading}</h2>
+          <p className="reveal section-subheading lg:pt-3">{contact.subtext}</p>
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-10 max-w-5xl mx-auto">
-          {/* Sidebar */}
-          <div className="reveal reveal-left lg:col-span-2 space-y-4">
-            <h3 className="font-bold text-primary-900 mb-3">I am a…</h3>
-            {contact.paths.map((path) => {
-              const Icon = iconMap[path.icon as keyof typeof iconMap]
-              return (
-                <button
-                  key={path.value}
-                  type="button"
-                  onClick={() => set('audience', path.value)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 ${
-                    form.audience === path.value
-                      ? 'border-primary-500 bg-primary-50 text-primary-700'
-                      : 'border-slate-200 bg-slate-50 text-primary-700 hover:border-primary-300 hover:bg-primary-50/50'
-                  }`}
-                  aria-pressed={form.audience === path.value}
-                >
-                  <Icon size={16} aria-hidden="true" />
-                  <span className="font-medium text-sm">{path.label}</span>
-                </button>
-              )
-            })}
-
-            {/* Contact info */}
-            <div className="pt-6 space-y-3">
-              <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 text-sm text-primary-600 hover:text-primary-800 transition-colors">
-                <Mail size={15} aria-hidden="true" />
-                {siteConfig.email}
-              </a>
-              <div className="flex items-start gap-2 text-sm text-primary-600">
+        <div className="grid lg:grid-cols-5 gap-10">
+          {/* Direct contact */}
+          <div className="reveal lg:col-span-2 lg:pt-1">
+            <p className="text-primary-700/75 leading-relaxed mb-4 max-w-[40ch]">
+              Prefer email? Write to us directly and we'll reply from the same address.
+            </p>
+            <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2 font-heading text-2xl text-primary-900 underline decoration-aqua-500 decoration-2 underline-offset-[6px] hover:decoration-primary-900 transition-colors">
+              <Mail size={20} aria-hidden="true" className="text-aqua-600" />
+              {siteConfig.email}
+            </a>
+            {siteConfig.address && (
+              <div className="flex items-start gap-2 mt-4 text-sm text-primary-600">
                 <MapPin size={15} className="flex-shrink-0 mt-0.5" aria-hidden="true" />
                 {siteConfig.address}
               </div>
-            </div>
+            )}
           </div>
 
           {/* Form */}
@@ -125,9 +105,47 @@ export default function Contact() {
             ref={formRef}
             onSubmit={handleSubmit}
             noValidate
-            className="reveal reveal-right lg:col-span-3 space-y-5"
+            className="reveal lg:col-span-3 space-y-5"
             aria-label="Contact form"
           >
+            {/* Role */}
+            <fieldset aria-describedby={errors.audience ? 'cf-audience-err' : undefined}>
+              <legend className="block text-sm font-medium text-primary-800 mb-2">
+                {contact.fields.audience.label} <span className="text-red-500" aria-hidden="true">*</span>
+              </legend>
+              <div className="grid grid-cols-2 gap-2">
+                {contact.paths.map((path) => {
+                  const Icon = iconMap[path.icon as keyof typeof iconMap]
+                  const checked = form.audience === path.value
+                  return (
+                    <label
+                      key={path.value}
+                      className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border cursor-pointer text-sm font-medium transition-colors
+                        has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-400 ${
+                        checked
+                          ? 'border-primary-900 bg-primary-900 text-white'
+                          : errors.audience
+                            ? 'border-red-400 bg-red-50 text-primary-700'
+                            : 'border-slate-300 bg-white text-primary-700 hover:border-primary-400'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="audience"
+                        value={path.value}
+                        checked={checked}
+                        onChange={() => set('audience', path.value)}
+                        className="sr-only"
+                      />
+                      <Icon size={16} aria-hidden="true" className={checked ? 'text-aqua-300' : 'text-primary-400'} />
+                      {path.label}
+                    </label>
+                  )
+                })}
+              </div>
+              {errors.audience && <p id="cf-audience-err" role="alert" className="mt-1 text-xs text-red-600">{errors.audience}</p>}
+            </fieldset>
+
             {/* Name */}
             <div>
               <label htmlFor="cf-name" className="block text-sm font-medium text-primary-800 mb-1.5">
@@ -142,7 +160,7 @@ export default function Contact() {
                 aria-required="true"
                 aria-describedby={errors.name ? 'cf-name-err' : undefined}
                 aria-invalid={!!errors.name}
-                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-slate-50 placeholder-slate-400
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-white placeholder-slate-400
                   focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 transition-all ${
                   errors.name ? 'border-red-400 bg-red-50' : 'border-slate-300'
                 }`}
@@ -165,7 +183,7 @@ export default function Contact() {
                 aria-required="true"
                 aria-describedby={errors.email ? 'cf-email-err' : undefined}
                 aria-invalid={!!errors.email}
-                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-slate-50 placeholder-slate-400
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-white placeholder-slate-400
                   focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 transition-all ${
                   errors.email ? 'border-red-400 bg-red-50' : 'border-slate-300'
                 }`}
@@ -185,18 +203,11 @@ export default function Contact() {
                 autoComplete="organization"
                 value={form.organisation}
                 onChange={(e) => set('organisation', e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-primary-900 bg-slate-50 placeholder-slate-400
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-primary-900 bg-white placeholder-slate-400
                   focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 transition-all"
                 placeholder="Veterinary practice, university, company…"
               />
             </div>
-
-            {/* Audience hidden - handled by sidebar */}
-            {errors.audience && (
-              <p role="alert" className="text-xs text-red-600 -mt-2">
-                {errors.audience}
-              </p>
-            )}
 
             {/* Message */}
             <div>
@@ -211,7 +222,7 @@ export default function Contact() {
                 aria-required="true"
                 aria-describedby={errors.message ? 'cf-message-err' : undefined}
                 aria-invalid={!!errors.message}
-                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-slate-50 placeholder-slate-400
+                className={`w-full px-4 py-2.5 rounded-xl border text-sm text-primary-900 bg-white placeholder-slate-400
                   focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 transition-all resize-none ${
                   errors.message ? 'border-red-400 bg-red-50' : 'border-slate-300'
                 }`}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowRight, CheckCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { hero } from '../content/config'
 import eyeScanVideo from '../resources/eye-scan.mov'
 import { scrollToTarget } from '../lib/smoothScroll'
@@ -69,11 +69,8 @@ export default function Hero() {
               transition: 'opacity 0.7s ease-out, transform 0.7s ease-out',
             }}
           >
-            {/* Eyebrow */}
-            <p className="eyebrow text-aqua-300 mb-4 md:mb-5">{hero.eyebrow}</p>
-
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold text-white leading-[1.04] tracking-tight mb-5 md:mb-6">
+            <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-normal text-white leading-[0.98] tracking-[-0.02em] mb-6 md:mb-8">
               {lines.map((line, i) => (
                 <span
                   key={i}
@@ -102,7 +99,7 @@ export default function Hero() {
 
             {/* CTAs */}
             <div
-              className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mb-8 md:mb-12"
+              className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 "
               style={{
                 opacity:   visible ? 1 : 0,
                 transition: 'opacity 0.7s ease-out 0.65s',
@@ -118,7 +115,7 @@ export default function Hero() {
                   }}
                   className={
                     cta.variant === 'primary'
-                      ? 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-aqua-500 text-white font-semibold text-sm hover:bg-aqua-400 transition-all duration-200 shadow-glow'
+                      ? 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-aqua-400 text-cobalt-950 font-semibold text-sm hover:bg-aqua-300 transition-colors duration-200'
                       : 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 text-white font-semibold text-sm hover:bg-white/20 border border-white/20 transition-all duration-200'
                   }
                 >
@@ -128,24 +125,6 @@ export default function Hero() {
               ))}
             </div>
 
-            {/* Trust badges */}
-            <div
-              className="flex flex-wrap gap-x-4 gap-y-2"
-              style={{
-                opacity:   visible ? 1 : 0,
-                transition: 'opacity 0.7s ease-out 0.8s',
-              }}
-            >
-              {hero.trustBadges.map((badge) => (
-                <span
-                  key={badge}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-white/60"
-                >
-                  <CheckCircle size={13} className="text-aqua-400" />
-                  {badge}
-                </span>
-              ))}
-            </div>
           </div>
 
         </div>
@@ -160,7 +139,6 @@ export default function Hero() {
         }}
         aria-hidden="true"
       >
-        <span className="text-white/50 text-xs tracking-widest uppercase">Scroll</span>
         <div className="w-px h-10 bg-gradient-to-b from-white/40 to-transparent" />
       </div>
     </section>

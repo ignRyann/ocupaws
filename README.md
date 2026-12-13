@@ -1,85 +1,24 @@
 # OcuPaws — Marketing Website
 
-Production-ready, responsive marketing website for OcuPaws, built with **React 18 + TypeScript + Tailwind CSS**, served via **nginx** in a multi-stage Docker image, and managed with a **Makefile**.
+Responsive marketing website for OcuPaws, built with **React 18 + TypeScript + Tailwind CSS** and Vite. Deployed to GitHub Pages by `.github/workflows`.
 
 ---
 
 ## Quick start
 
 ```bash
-# Install dependencies
-make install       # or: npm install
-
-# Start development server (http://localhost:5173)
-make dev
-
-# Run tests
-make test
-
-# Production build
-make build
+npm install
+npm run dev        # http://localhost:5173
 ```
 
----
-
-## Make targets
-
-| Target | Description |
+| Script | Description |
 |---|---|
-| `make dev` | Start Vite dev server |
-| `make build` | Production build to `./dist` |
-| `make preview` | Preview the production build locally |
-| `make lint` | Run ESLint |
-| `make typecheck` | TypeScript type-check (no emit) |
-| `make check` | Run all static checks |
-| `make test` | Run tests once |
-| `make test-watch` | Watch-mode tests |
-| `make test-coverage` | Tests with coverage report |
-| `make clean` | Remove `dist/` and `coverage/` |
-| `make docker-build` | Build the production Docker image |
-| `make docker-run` | Run the container on port 3000 |
-| `make docker-push` | Tag and push to `REGISTRY` |
-| `make up` | `docker compose up` (production) |
-| `make down` | `docker compose down` |
-| `make docker-dev` | Dev server in Docker (hot-reload) |
-| `make deploy` | check → test → docker-push |
-| `make ci` | Full CI: install → check → test → build → docker-build |
-| `make info` | Print image/registry variables |
-
-Override variables on the command line:
-
-```bash
-make docker-push REGISTRY=ghcr.io/your-org TAG=1.2.3
-make up PORT=8080
-```
-
----
-
-## Docker
-
-### Production (nginx)
-
-```bash
-# Build image
-make docker-build
-
-# Run on port 3000
-make docker-run
-
-# Or use docker compose
-make up
-```
-
-The production image is a multi-stage build:
-1. **builder** — `node:20-alpine` installs deps and runs `npm run build`
-2. **production** — `nginx:1.27-alpine` serves the static assets with gzip, security headers, and a SPA fallback
-
-### Dev server in Docker
-
-```bash
-# Hot-reload Vite dev server inside a container
-make docker-dev    # available on http://localhost:5173
-```
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Type-check and build to `./dist` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | TypeScript type-check (no emit) |
+| `npm test` | Run tests once |
 
 ---
 
@@ -130,11 +69,6 @@ ocupaws/
 │   └── index.css
 ├── public/
 │   └── favicon.svg
-├── Dockerfile               # Multi-stage: node builder → nginx prod
-├── docker-compose.yml       # Production compose
-├── docker-compose.dev.yml   # Dev override (hot-reload)
-├── nginx.conf               # nginx config with gzip, caching, SPA fallback
-├── Makefile                 # All make targets
 ├── tailwind.config.js
 ├── vite.config.ts
 └── tsconfig.json
@@ -155,20 +89,7 @@ ocupaws/
 
 ## Deployment
 
-### Fly.io
-
-```bash
-fly launch          # first time
-make deploy-fly     # subsequent deploys
-```
-
-### Render / Railway / bare VPS
-
-Build the image, push to a registry, then point your provider at it:
-
-```bash
-make deploy REGISTRY=ghcr.io/your-org TAG=1.0.0
-```
+Pushing to `main` builds the site and publishes it to GitHub Pages (see `.github/workflows`).
 
 ---
 

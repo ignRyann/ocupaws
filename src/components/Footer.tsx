@@ -59,7 +59,7 @@ export default function Footer() {
 
           {/* Nav */}
           <div>
-            <h3 className="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Navigate</h3>
+            <h3 className="font-semibold text-white text-sm mb-4">Navigate</h3>
             <nav aria-label="Footer navigation">
               <ul className="space-y-2.5">
                 {nav.links.map((link) => (
@@ -79,9 +79,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Contact</h3>
+            <h3 className="font-semibold text-white text-sm mb-4">Contact</h3>
             <address className="not-italic space-y-2.5">
-              <p className="text-white/50 text-sm">{siteConfig.address}</p>
+              {siteConfig.address && <p className="text-white/50 text-sm">{siteConfig.address}</p>}
               <a href={`mailto:${siteConfig.email}`} className="block text-white/50 text-sm hover:text-white transition-colors">
                 {siteConfig.email}
               </a>

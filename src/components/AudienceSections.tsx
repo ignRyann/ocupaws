@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  Stethoscope, Heart, Briefcase, ArrowRight,
+  ArrowRight,
   Pill, Repeat, UserX, ShieldAlert, Layers, Leaf, Droplet, Timer,
   Frown, Hand, ShieldCheck, Feather, PawPrint,
   Copy, TrendingDown, Unlock, AlertTriangle, Target, Shuffle, FlaskConical,
@@ -12,10 +12,10 @@ import { scrollToTarget } from '../lib/smoothScroll'
 
 export type AudienceTab = 'vets' | 'owners' | 'pharma'
 
-const TABS: { id: AudienceTab; label: string; Icon: typeof Stethoscope }[] = [
-  { id: 'vets',   label: 'For Vets',          Icon: Stethoscope },
-  { id: 'owners', label: 'For Animal Owners',  Icon: Heart },
-  { id: 'pharma', label: 'For Pharma',         Icon: Briefcase },
+const TABS: { id: AudienceTab; label: string }[] = [
+  { id: 'vets',   label: 'Vets' },
+  { id: 'owners', label: 'Animal owners' },
+  { id: 'pharma', label: 'Pharma' },
 ]
 
 // ─── Panel content ────────────────────────────────────────────
@@ -30,14 +30,12 @@ type Point = AudienceContent['challenges']['points'][number]
 function ChallengeCard({ point, label }: { point: Point; label?: string }) {
   const Icon = pointIcons[point.icon as keyof typeof pointIcons]
   return (
-    <div className="reveal reveal-left flex gap-4 p-5 rounded-2xl bg-white border border-slate-200">
-      <div className="reveal-pop w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
-        <Icon size={18} className="text-slate-400" aria-hidden="true" />
-      </div>
+    <div className="reveal flex gap-4 py-5 border-t border-primary-900/10">
+      <Icon size={20} strokeWidth={1.75} className="text-primary-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
       <div>
-        {label && <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1 md:hidden">{label}</p>}
+        {label && <p className="text-sm text-primary-700/50 mb-1 md:hidden">{label}</p>}
         <h5 className="font-semibold text-primary-900 mb-1">{point.title}</h5>
-        <p className="text-primary-700/60 text-sm leading-relaxed">{point.body}</p>
+        <p className="text-primary-700/70 leading-relaxed">{point.body}</p>
       </div>
     </div>
   )
@@ -46,17 +44,15 @@ function ChallengeCard({ point, label }: { point: Point; label?: string }) {
 function SolutionCard({ point, label }: { point: Point; label?: string }) {
   const Icon = pointIcons[point.icon as keyof typeof pointIcons]
   return (
-    <div className="reveal reveal-right flex gap-4 p-5 rounded-2xl bg-gradient-to-br from-primary-900 to-primary-700 text-white shadow-card">
-      <div className="reveal-pop w-10 h-10 rounded-xl bg-aqua-500/20 flex items-center justify-center flex-shrink-0">
-        <Icon size={18} className="text-aqua-300" aria-hidden="true" />
-      </div>
-      <div>
-        {label && <p className="text-[11px] font-semibold uppercase tracking-wider text-aqua-300 mb-1 md:hidden">{label}</p>}
-        <h5 className="font-semibold mb-1 flex items-center gap-2 flex-wrap">
+    <div className="reveal flex gap-4 py-5 pl-5 border-l-2 border-aqua-500 bg-aqua-50/60">
+      <Icon size={20} strokeWidth={1.75} className="text-aqua-700 flex-shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="pr-5">
+        {label && <p className="text-sm text-aqua-700 mb-1 md:hidden">{label}</p>}
+        <h5 className="font-semibold text-primary-900 mb-1 flex items-center gap-2 flex-wrap">
           {point.title}
-          {point.badge && <span className="badge bg-aqua-500 text-white">{point.badge}</span>}
+          {point.badge && <span className="badge bg-primary-900 text-white">{point.badge}</span>}
         </h5>
-        <p className="text-white/70 text-sm leading-relaxed">{point.body}</p>
+        <p className="text-primary-700/75 leading-relaxed">{point.body}</p>
       </div>
     </div>
   )
@@ -65,8 +61,8 @@ function SolutionCard({ point, label }: { point: Point; label?: string }) {
 function ColumnHeading({ heading, intro, className = '' }: { heading: string; intro: string; className?: string }) {
   return (
     <div className={className}>
-      <h4 className="font-bold text-lg text-primary-900 mb-1.5">{heading}</h4>
-      <p className="text-primary-700/60 text-sm leading-relaxed">{intro}</p>
+      <h4 className="font-heading text-2xl text-primary-900 mb-2 text-balance">{heading}</h4>
+      <p className="text-primary-700/70 leading-relaxed">{intro}</p>
     </div>
   )
 }
@@ -75,13 +71,12 @@ function AudiencePanel({ content }: { content: AudienceContent }) {
   const { challenges, solutions, cta } = content
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-16 md:space-y-20">
       {/* Intro + video */}
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div className="reveal reveal-left">
-          <p className="eyebrow mb-3">{content.eyebrow}</p>
-          <h3 className="text-2xl md:text-3xl font-bold text-primary-900 mb-4">{content.heading}</h3>
-          <p className="text-primary-700/70 leading-relaxed">{content.subtext}</p>
+        <div className="reveal">
+          <h3 className="section-heading text-3xl md:text-4xl lg:text-5xl mb-5">{content.heading}</h3>
+          <p className="text-primary-700/75 text-lg leading-relaxed max-w-[60ch]">{content.subtext}</p>
           {content.disclaimer && (
             <div className="mt-6 bg-amber-50 border border-amber-200 rounded-2xl px-5 py-3.5 flex items-start gap-3">
               <AlertTriangle size={18} className="text-amber-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -89,7 +84,7 @@ function AudiencePanel({ content }: { content: AudienceContent }) {
             </div>
           )}
         </div>
-        <div className="reveal reveal-right">
+        <div className="reveal">
           <YouTubeEmbed id={content.video.id} title={content.video.title} />
         </div>
       </div>
@@ -99,17 +94,17 @@ function AudiencePanel({ content }: { content: AudienceContent }) {
         // Each challenge sits beside the solution that answers it
         <div>
           <div className="hidden md:grid grid-cols-[1fr_3rem_1fr] gap-x-4 mb-5">
-            <ColumnHeading className="reveal reveal-left" heading={challenges.heading} intro={challenges.intro} />
+            <ColumnHeading className="reveal" heading={challenges.heading} intro={challenges.intro} />
             <div />
-            <ColumnHeading className="reveal reveal-right" heading={solutions.heading} intro={solutions.intro} />
+            <ColumnHeading className="reveal" heading={solutions.heading} intro={solutions.intro} />
           </div>
-          <div className="space-y-4">
+          <div className="space-y-3">
             {challenges.points.map((point, i) => (
               <div key={point.title} className="grid md:grid-cols-[1fr_3rem_1fr] gap-x-4 gap-y-2 items-stretch">
                 <ChallengeCard point={point} label="Market gap" />
                 {/* Connector — points down when stacked on mobile */}
                 <div className="flex items-center justify-center" aria-hidden="true">
-                  <div className="w-9 h-9 rounded-full bg-aqua-500 text-white flex items-center justify-center shadow-glow rotate-90 md:rotate-0">
+                  <div className="w-8 h-8 rounded-full border border-aqua-500 text-aqua-600 flex items-center justify-center rotate-90 md:rotate-0">
                     <ArrowRight size={16} />
                   </div>
                 </div>
@@ -121,44 +116,44 @@ function AudiencePanel({ content }: { content: AudienceContent }) {
       ) : (
         // Two independent columns: the problems, then how OcuPaws helps
         <div className="grid md:grid-cols-2 gap-x-8 gap-y-10">
-          <div className="space-y-4">
-            <ColumnHeading className="reveal reveal-left mb-1" heading={challenges.heading} intro={challenges.intro} />
+          <div>
+            <ColumnHeading className="reveal mb-6" heading={challenges.heading} intro={challenges.intro} />
             {challenges.points.map((point) => <ChallengeCard key={point.title} point={point} />)}
             {challenges.outro && (
-              <p className="reveal reveal-left text-primary-700/70 text-sm leading-relaxed italic border-l-2 border-slate-300 pl-4">
+              <p className="reveal mt-4 text-primary-700/75 leading-relaxed font-heading text-lg border-l-2 border-aqua-500 pl-4">
                 {challenges.outro}
               </p>
             )}
           </div>
-          <div className="space-y-4">
-            <ColumnHeading className="reveal reveal-right mb-1" heading={solutions.heading} intro={solutions.intro} />
+          <div className="space-y-3">
+            <ColumnHeading className="reveal mb-6" heading={solutions.heading} intro={solutions.intro} />
             {solutions.points.map((point) => <SolutionCard key={point.title} point={point} />)}
           </div>
         </div>
       )}
 
       {/* Research network CTA */}
-      <div className="reveal max-w-3xl mx-auto bg-gradient-to-r from-primary-600 to-aqua-600 rounded-3xl p-8 md:p-10 text-white text-center">
-        <h4 className="font-bold text-2xl mb-2">{cta.heading}</h4>
-        <p className="text-aqua-100 font-medium mb-3">{cta.subheading}</p>
-        <p className="text-white/80 text-sm leading-relaxed mb-7 max-w-xl mx-auto">{cta.body}</p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+      <div className="reveal grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-16 gap-y-6 border-t border-primary-900/15 pt-10">
+        <h4 className="font-heading text-3xl md:text-4xl text-primary-900">{cta.heading}</h4>
+        <div>
+          <p className="text-primary-700/75 leading-relaxed mb-7 max-w-[60ch]">{cta.body}</p>
+          <div className="flex flex-col sm:flex-row gap-3">
           <a
             href={cta.survey.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-primary-800 font-semibold text-sm hover:bg-white/90 transition-colors"
+            className="btn-primary justify-center"
           >
             {cta.survey.label}
-            <ArrowRight size={15} aria-hidden="true" />
           </a>
           <a
             href={cta.contact.href}
             onClick={(e) => { e.preventDefault(); scrollToTarget(cta.contact.href) }}
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 text-white font-semibold text-sm border border-white/30 hover:bg-white/20 transition-colors"
+            className="btn-secondary justify-center"
           >
             {cta.contact.label}
           </a>
+          </div>
         </div>
       </div>
     </div>
@@ -209,7 +204,7 @@ export default function AudienceSections() {
     <section
       ref={sectionRef}
       id="audience-sections"
-      className="section-pad bg-mist relative"
+      className="section-pad bg-white relative"
       aria-label="Audience sections"
     >
       {/* Invisible anchors so header nav links still scroll here */}
@@ -220,11 +215,18 @@ export default function AudienceSections() {
       <div className="section-container" ref={containerRef}>
         {/* Tab bar */}
         <div
-          className="reveal flex flex-col sm:flex-row gap-2 sm:gap-1 bg-white border border-slate-200 rounded-2xl p-1.5 mb-12 max-w-xl mx-auto shadow-card"
+          className="reveal flex gap-6 sm:gap-10 border-b border-primary-900/15 mb-14 md:mb-16 overflow-x-auto overflow-y-hidden"
           role="tablist"
           aria-label="Audience"
+          onKeyDown={(e) => {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+            const i = TABS.findIndex((t) => t.id === activeTab)
+            const next = TABS[(i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length].id
+            switchTab(next)
+            document.getElementById(`audtab-${next}`)?.focus()
+          }}
         >
-          {TABS.map(({ id, label, Icon }) => {
+          {TABS.map(({ id, label }) => {
             const isActive = activeTab === id
             return (
               <button
@@ -233,15 +235,14 @@ export default function AudienceSections() {
                 aria-selected={isActive}
                 aria-controls={`tabpanel-${id}`}
                 id={`audtab-${id}`}
+                tabIndex={isActive ? 0 : -1}
                 onClick={() => switchTab(id)}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold
-                  transition-all duration-200 ${
+                className={`-mb-px whitespace-nowrap pb-4 border-b-2 font-heading text-2xl md:text-3xl transition-colors duration-200 ${
                   isActive
-                    ? 'bg-primary-600 text-white shadow-sm'
-                    : 'text-primary-600 hover:bg-primary-50'
+                    ? 'border-aqua-500 text-primary-900'
+                    : 'border-transparent text-primary-700/45 hover:text-primary-900'
                 }`}
               >
-                <Icon size={15} aria-hidden="true" />
                 {label}
               </button>
             )

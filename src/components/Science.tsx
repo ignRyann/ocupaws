@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import { science } from '../content/config'
 import { useScrollRevealGroup } from '../hooks/useScrollReveal'
 
@@ -7,39 +7,51 @@ export default function Science() {
   const containerRef = useScrollRevealGroup<HTMLDivElement>()
   const tab = science.tabs.find((t) => t.id === activeTab)!
 
+  // Arrow keys move between tabs, per the WAI-ARIA tabs pattern
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    const i = science.tabs.findIndex((t) => t.id === activeTab)
+    const next = science.tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + science.tabs.length) % science.tabs.length]
+    setActiveTab(next.id)
+    document.getElementById(`tab-${next.id}`)?.focus()
+  }
+
   return (
-    <section id="science" className="section-pad bg-white" aria-labelledby="science-heading">
+    <section id="science" className="section-pad bg-mist" aria-labelledby="science-heading">
       <div className="section-container" ref={containerRef}>
-        {/* Intro */}
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <p className="reveal eyebrow mb-4">{science.eyebrow}</p>
-          <h2 id="science-heading" className="reveal section-heading mb-5">{science.heading}</h2>
-          <p className="reveal section-subheading">{science.subtext}</p>
+        <div className="section-grid mb-14 md:mb-16">
+          <h2 id="science-heading" className="reveal section-heading">{science.heading}</h2>
+          <p className="reveal section-subheading lg:pt-3">{science.subtext}</p>
         </div>
 
         {/* Tab nav */}
         <div
-          className="reveal flex flex-wrap gap-2 justify-center mb-8"
+          className="reveal flex gap-8 border-b border-primary-900/15 overflow-x-auto overflow-y-hidden"
           role="tablist"
-          aria-label="Science sections"
+          aria-label="Science"
+          onKeyDown={onKeyDown}
         >
-          {science.tabs.map((t) => (
-            <button
-              key={t.id}
-              role="tab"
-              aria-selected={activeTab === t.id}
-              aria-controls={`tabpanel-${t.id}`}
-              id={`tab-${t.id}`}
-              onClick={() => setActiveTab(t.id)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
-                activeTab === t.id
-                  ? 'bg-primary-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-primary-700 hover:bg-slate-200'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+          {science.tabs.map((t) => {
+            const selected = activeTab === t.id
+            return (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`tabpanel-${t.id}`}
+                id={`tab-${t.id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActiveTab(t.id)}
+                className={`-mb-px whitespace-nowrap pb-4 pt-1 border-b-2 font-medium transition-colors duration-200 ${
+                  selected
+                    ? 'border-aqua-500 text-primary-900'
+                    : 'border-transparent text-primary-700/60 hover:text-primary-900'
+                }`}
+              >
+                {t.label}
+              </button>
+            )
+          })}
         </div>
 
         {/* Tab content */}
@@ -47,24 +59,14 @@ export default function Science() {
           id={`tabpanel-${tab.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${tab.id}`}
-          className="reveal bg-slate-50 border border-slate-200 rounded-3xl p-8 md:p-10"
+          className="grid md:grid-cols-3 gap-x-10 gap-y-8 pt-10"
         >
-          <div className="grid md:grid-cols-2 gap-6">
-            {tab.content.map((item, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-card"
-              >
-                <h3 className="font-bold text-primary-900 mb-3 text-base">{item.heading}</h3>
-                <p className="text-primary-700/70 text-sm leading-relaxed">{item.body}</p>
-                {item.body.startsWith('[PLACEHOLDER]') && (
-                  <p className="placeholder-notice mt-2">
-                    This section requires validated content from the scientific/regulatory team.
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+          {tab.content.map((item) => (
+            <div key={item.heading}>
+              <h3 className="font-heading text-2xl text-primary-900 mb-3">{item.heading}</h3>
+              <p className="text-primary-700/75 leading-relaxed">{item.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

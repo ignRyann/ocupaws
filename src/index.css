@@ -44,16 +44,23 @@
     @apply py-20 md:py-28;
   }
 
-  .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.15em] text-aqua-500;
-  }
-
   .section-heading {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-primary-900 leading-tight;
+    @apply font-heading font-normal text-4xl md:text-5xl lg:text-[3.5rem] text-primary-900
+           leading-[1.05] tracking-[-0.015em] text-balance;
   }
 
   .section-subheading {
-    @apply text-lg md:text-xl text-primary-700/70 leading-relaxed;
+    @apply text-lg md:text-xl text-primary-700/75 leading-relaxed max-w-[60ch];
+  }
+
+  /* Journal-style section head: heading in a narrow left column, content right */
+  .section-grid {
+    @apply grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-y-10 gap-x-16;
+  }
+
+  /* Hairline-ruled list used instead of card grids */
+  .ruled > * + * {
+    @apply border-t border-primary-900/10;
   }
 
   /* ── Scroll reveal ──────────────────────────────────────────────
@@ -61,34 +68,19 @@
      .revealing while the entrance plays) with a staggered --reveal-delay. */
   .reveal {
     opacity: 0;
-    transform: var(--reveal-from, translate3d(0, 32px, 0));
+    transform: translate3d(0, 14px, 0);
   }
-
-  .reveal-left  { --reveal-from: translate3d(-48px, 0, 0); }
-  .reveal-right { --reveal-from: translate3d(48px, 0, 0); }
-  .reveal-zoom  { --reveal-from: translate3d(0, 20px, 0) scale(0.94); }
-
-  .reveal.section-heading { filter: blur(8px); }
 
   .reveal.visible {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 
   .reveal.revealing {
-    transition-property: opacity, transform, filter;
-    transition-duration: 0.9s;
+    transition-property: opacity, transform;
+    transition-duration: 0.7s;
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  /* Icon tiles pop in just after their card arrives */
-  .reveal .reveal-pop {
-    opacity: 0;
-    transform: scale(0.5) rotate(-8deg);
-    transition: opacity 0.4s ease-out, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition-delay: calc(var(--reveal-delay, 0ms) + 180ms);
   }
 
   /* Connector lines draw across after their step appears */
@@ -99,19 +91,15 @@
     transition-delay: calc(var(--reveal-delay, 0ms) + 350ms);
   }
 
-  .reveal.visible .reveal-pop,
   .reveal.visible .reveal-line {
-    opacity: 1;
     transform: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .reveal,
-    .reveal .reveal-pop,
     .reveal .reveal-line {
       opacity: 1;
       transform: none;
-      filter: none;
       transition: none;
     }
   }
@@ -123,8 +111,8 @@
 
   .btn-primary {
     @apply inline-flex items-center gap-2 px-6 py-3 rounded-full
-           bg-primary-600 text-white font-semibold text-sm
-           hover:bg-primary-700 active:bg-primary-800
+           bg-primary-900 text-white font-semibold text-sm
+           hover:bg-primary-800 active:bg-primary-950
            transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
   }
 

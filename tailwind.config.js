@@ -19,6 +19,13 @@ export default {
           900: '#12233c',
           950: '#0a1526',
         },
+        // Cobalt: the blue light vets use to read a fluorescein stain
+        cobalt: {
+          500: '#3150d6',
+          700: '#1a2c8f',
+          900: '#0d1760',
+          950: '#070d3a',
+        },
         // Cool off-white for alternating sections
         mist: '#f4f7fa',
         aqua: {
@@ -48,8 +55,10 @@ export default {
         },
       },
       fontFamily: {
-        sans:    ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        heading: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        // Instrument Sans for reading; Newsreader for headings, a nod to the
+        // journal pages a university research group lives in
+        sans:    ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['Newsreader', 'Georgia', 'serif'],
       },
       fontSize: {
         '5xl': ['3rem',    { lineHeight: '1.1', letterSpacing: '-0.02em' }],

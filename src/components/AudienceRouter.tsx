@@ -1,4 +1,4 @@
-import { Stethoscope, Heart, Briefcase, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { audienceRouter } from '../content/config'
 import { useScrollRevealGroup } from '../hooks/useScrollReveal'
 import type { AudienceTab } from './AudienceSections'
@@ -10,77 +10,47 @@ const AUDIENCE_TAB_MAP: Record<string, AudienceTab> = {
   '#for-pharma': 'pharma',
 }
 
-const iconMap = { Stethoscope, Heart, Briefcase }
-
-const accentClasses: Record<string, { icon: string; border: string; bg: string; cta: string }> = {
-  aqua: {
-    icon:   'text-aqua-300 bg-aqua-500/15',
-    border: 'border-white/10 hover:border-aqua-400/50',
-    bg:     'hover:bg-aqua-500/10',
-    cta:    'text-aqua-300 group-hover:text-aqua-200',
-  },
-  primary: {
-    icon:   'text-primary-200 bg-primary-400/20',
-    border: 'border-white/10 hover:border-primary-300/50',
-    bg:     'hover:bg-primary-400/10',
-    cta:    'text-primary-200 group-hover:text-white',
-  },
-  accent: {
-    icon:   'text-accent-300 bg-accent-500/15',
-    border: 'border-white/10 hover:border-accent-400/50',
-    bg:     'hover:bg-accent-500/10',
-    cta:    'text-accent-300 group-hover:text-accent-200',
-  },
-}
-
 export default function AudienceRouter() {
   const containerRef = useScrollRevealGroup<HTMLDivElement>()
 
   return (
     <section
       id="audience"
-      className="section-pad relative bg-black"
-      aria-label={audienceRouter.heading}
+      className="relative bg-black pt-8 pb-24 md:pb-32"
+      aria-labelledby="audience-heading"
     >
       <div className="section-container relative z-10" ref={containerRef}>
-        <h2 className="reveal text-center section-heading text-white mb-12">
+        <h2 id="audience-heading" className="reveal text-white/55 text-lg mb-6">
           {audienceRouter.heading}
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {audienceRouter.cards.map((card, i) => {
-            const IconComponent = iconMap[card.icon as keyof typeof iconMap]
-            const ac = accentClasses[card.accent]
-            return (
+        <ul className="border-t border-white/15">
+          {audienceRouter.cards.map((card) => (
+            <li key={card.href} className="reveal border-b border-white/15">
               <a
-                key={i}
                 href={card.href}
                 onClick={(e) => {
                   e.preventDefault()
                   const tab = AUDIENCE_TAB_MAP[card.href]
-                  if (tab) {
-                    window.dispatchEvent(new CustomEvent('ocupaws:audience', { detail: tab }))
-                    scrollToTarget('#audience-sections')
-                  } else {
-                    scrollToTarget(card.href)
-                  }
+                  if (tab) window.dispatchEvent(new CustomEvent('ocupaws:audience', { detail: tab }))
+                  scrollToTarget(tab ? '#audience-sections' : card.href)
                 }}
-                className={`reveal group flex flex-col p-8 rounded-2xl border bg-white/[0.04] backdrop-blur-md
-                  shadow-[0_8px_32px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 ${ac.border} ${ac.bg}`}
+                className="group grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] items-center gap-x-10 gap-y-3 py-7 md:py-9
+                  focus-visible:outline-offset-0"
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${ac.icon}`}>
-                  <IconComponent size={22} aria-hidden="true" />
-                </div>
-                <h3 className="font-bold text-xl text-white mb-3">{card.title}</h3>
-                <p className="text-white/60 leading-relaxed text-sm flex-1">{card.body}</p>
-                <div className={`mt-6 flex items-center gap-1.5 font-semibold text-sm ${ac.cta}`}>
+                <span className="font-heading text-[2rem] sm:text-5xl lg:text-6xl leading-none tracking-[-0.02em] text-white
+                  transition-[color,transform] duration-300 group-hover:text-aqua-300 md:group-hover:translate-x-2">
+                  {card.title}
+                </span>
+                <span className="text-white/60 leading-relaxed max-w-[46ch]">{card.body}</span>
+                <span className="hidden md:flex items-center gap-2 text-sm font-semibold text-white/70 group-hover:text-aqua-300 transition-colors">
                   {card.cta}
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </div>
+                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </span>
               </a>
-            )
-          })}
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

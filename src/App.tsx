@@ -6,6 +6,7 @@ import AudienceRouter from './components/AudienceRouter'
 import ParticleField from './components/ParticleField'
 import Problem    from './components/Problem'
 import Solution   from './components/Solution'
+import HealingSequence from './components/HealingSequence'
 import Benefits   from './components/Benefits'
 import Science    from './components/Science'
 import AudienceSections from './components/AudienceSections'
@@ -27,7 +28,7 @@ export default function App() {
 
       <Header />
 
-      <main id="main-content" className="overflow-hidden">
+      <main id="main-content" className="overflow-x-clip">
         {/* Hero and audience picker share one black backdrop with a continuous particle layer */}
         <div className="relative bg-black">
           <ParticleField />
@@ -36,11 +37,12 @@ export default function App() {
         </div>
         <Problem />
         <Solution />
+        <HealingSequence />
         <Benefits />
         <AudienceSections />
         <Science />
-        <Contact />
         <About />
+        <Contact />
       </main>
 
       <Footer />
