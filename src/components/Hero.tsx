@@ -13,6 +13,40 @@ export default function Hero() {
     return () => clearTimeout(t)
   }, [])
 
+  // Keep the background video playing. Browsers pause muted autoplay video when
+  // the tab is hidden or the element scrolls off-screen, and iOS Low Power Mode
+  // blocks autoplay outright, so resume it whenever it stops and retry on the
+  // first user gesture.
+  const videoRef = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true   // React doesn't reliably set the muted attribute, which autoplay needs
+
+    const play = () => {
+      if (video.paused && document.visibilityState === 'visible') {
+        video.play().catch(() => {})
+      }
+    }
+    const onVisibility = () => play()
+    const events = ['pause', 'canplay', 'stalled', 'suspend'] as const
+    const gestures = ['touchstart', 'pointerdown', 'keydown', 'scroll'] as const
+
+    play()
+    events.forEach((e) => video.addEventListener(e, play))
+    gestures.forEach((e) => window.addEventListener(e, play, { passive: true }))
+    document.addEventListener('visibilitychange', onVisibility)
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) play() })
+    observer.observe(video)
+
+    return () => {
+      events.forEach((e) => video.removeEventListener(e, play))
+      gestures.forEach((e) => window.removeEventListener(e, play))
+      document.removeEventListener('visibilitychange', onVisibility)
+      observer.disconnect()
+    }
+  }, [])
+
   const lines = hero.headline.split('\n')
 
   // Scroll-linked exit: the eye pushes in and dims while the copy lifts away
@@ -40,10 +74,14 @@ export default function Hero() {
         <motion.video
           className="absolute top-0 right-0 w-full h-[55svh] md:h-[60svh] lg:h-full lg:w-[65%] object-cover"
           style={reduceMotion ? undefined : { scale: videoScale, opacity: videoOpacity }}
+          ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
+          preload="auto"
+          disablePictureInPicture
+          disableRemotePlayback
         >
           <source src={eyeScanVideo} type="video/mp4" />
         </motion.video>
